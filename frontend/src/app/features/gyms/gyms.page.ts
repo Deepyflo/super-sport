@@ -191,6 +191,11 @@ export class GymsPage implements OnInit {
   createGym(): void {
     if (this.createForm.invalid) {
       this.createForm.markAllAsTouched();
+      this.snackBar.open(
+        'Complétez les champs obligatoires et choisissez une position sur la carte.',
+        'Fermer',
+        { duration: 4500 },
+      );
       return;
     }
 
@@ -217,6 +222,7 @@ export class GymsPage implements OnInit {
 
     if (payload.equipment.length === 0) {
       this.createForm.controls.equipment.setErrors({ required: true });
+      this.snackBar.open('Indiquez au moins un équipement.', 'Fermer', { duration: 4500 });
       return;
     }
 
