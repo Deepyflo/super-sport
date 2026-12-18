@@ -18,6 +18,7 @@ from app.routers import (
     gyms,
     health,
     live_classes,
+    messaging,
     nutrition,
     subscriptions,
     users,
@@ -73,5 +74,6 @@ for module in (
     health,
     nutrition,
     dashboard,
+    messaging,
 ):
     app.include_router(module.router, prefix=settings.api_prefix)

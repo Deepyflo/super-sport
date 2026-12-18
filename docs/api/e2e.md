@@ -30,6 +30,7 @@ L'application est disponible sur `http://localhost:8080` avec les données de d�
 6. **Participation à un défi** — ouvrir `/app/challenges`, rejoindre le défi du jour, saisir la valeur cible, vérifier le passage « Validé » et le gain d'XP.
 7. **Enregistrement du poids** — ouvrir `/app/health`, saisir un poids et éventuellement une taille, vérifier la mesure dans l'historique et la mise à jour de l'IMC / du graphique.
 8. **Consultation du tableau de bord** — revenir sur `/app/dashboard`, vérifier la cohérence des indicateurs (XP, abonnement actif, dernière mesure, réservation à venir, défi du jour).
+9. **Messagerie instantanée** — ouvrir `/app/messaging`, sélectionner un membre, envoyer un message et vérifier sa réception en temps réel dans une seconde session connectée avec l'autre compte (par exemple `member` et `ines`).
 
 ## Critères de succès
 

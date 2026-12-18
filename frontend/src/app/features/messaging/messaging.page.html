@@ -1,0 +1,181 @@
+<div class="page">
+  <header class="page-header">
+    <div>
+      <span class="badge badge--orange">Messagerie instantanée</span>
+      <h1>Discutez avec les membres</h1>
+      <p>Échangez en temps réel avec les autres membres de la communauté Super SPORT.</p>
+    </div>
+    <span
+      class="messaging-status"
+      [class.messaging-status--online]="service.connected()"
+      [attr.aria-live]="'polite'"
+    >
+      <span class="messaging-status__dot" aria-hidden="true"></span>
+      @switch (service.connectionState()) {
+        @case ('connected') { Temps réel connecté }
+        @case ('connecting') { Connexion… }
+        @case ('reconnecting') { Reconnexion… }
+        @case ('disconnected') { Temps réel indisponible }
+      }
+    </span>
+  </header>
+
+  <app-state [loading]="loading()" [error]="error()" (retry)="loadContacts()">
+    <section class="messaging-layout card" [class.messaging-layout--chat-open]="selected()">
+      <aside class="contacts-pane" aria-label="Membres">
+        <div class="contacts-head">
+          <h2><mat-icon>forum</mat-icon> Membres</h2>
+          <input
+            class="search-input"
+            type="search"
+            placeholder="Rechercher un membre…"
+            aria-label="Rechercher un membre"
+            [value]="search()"
+            (input)="onSearch($event)"
+          />
+        </div>
+
+        @if (filteredContacts().length === 0) {
+          <div class="contacts-empty">
+            <mat-icon>group_off</mat-icon>
+            <p class="muted small">Aucun membre trouvé.</p>
+          </div>
+        } @else {
+          <ul class="contacts-list">
+            @for (contact of filteredContacts(); track contact.id) {
+              <li>
+                <button
+                  type="button"
+                  class="contact"
+                  [class.contact--active]="selectedId() === contact.id"
+                  [attr.aria-pressed]="selectedId() === contact.id"
+                  (click)="selectContact(contact)"
+                >
+                  <span
+                    class="contact__avatar"
+                    [class.contact__avatar--online]="contact.is_online"
+                    aria-hidden="true"
+                  >
+                    {{ initials(contact) }}
+                  </span>
+                  <span class="contact__body">
+                    <span class="contact__top">
+                      <strong>{{ contact.full_name }}</strong>
+                      @if (contact.last_message_at) {
+                        <span class="muted small">{{ formatShortTime(contact.last_message_at) }}</span>
+                      }
+                    </span>
+                    <span class="contact__preview muted small">
+                      @if (contact.last_message) {
+                        @if (contact.last_message_from_me) {
+                          Vous :
+                        }
+                        {{ contact.last_message }}
+                      } @else {
+                        {{ roleLabels[contact.role] }}
+                      }
+                    </span>
+                  </span>
+                  @if (contact.unread_count > 0) {
+                    <span class="unread-badge" [attr.aria-label]="contact.unread_count + ' message(s) non lu(s)'">
+                      {{ contact.unread_count }}
+                    </span>
+                  }
+                </button>
+              </li>
+            }
+          </ul>
+        }
+      </aside>
+
+      <div class="conversation-pane">
+        @if (selected(); as contact) {
+          <header class="conversation-head">
+            <button
+              type="button"
+              mat-icon-button
+              class="back-button"
+              aria-label="Retour aux membres"
+              (click)="closeConversation()"
+            >
+              <mat-icon>arrow_back</mat-icon>
+            </button>
+            <span
+              class="contact__avatar"
+              [class.contact__avatar--online]="contact.is_online"
+              aria-hidden="true"
+            >
+              {{ initials(contact) }}
+            </span>
+            <div class="conversation-head__info">
+              <strong>{{ contact.full_name }}</strong>
+              <span class="muted small">
+                {{ contact.is_online ? 'En ligne' : 'Hors ligne' }} · {{ roleLabels[contact.role] }}
+              </span>
+            </div>
+          </header>
+
+          <app-state
+            [loading]="messagesLoading()"
+            [error]="messagesError()"
+            loadingText="Chargement des messages…"
+            (retry)="reloadMessages()"
+          >
+            <div #messageList class="message-list" aria-live="polite">
+              @if (messages().length === 0) {
+                <div class="empty-chat">
+                  <mat-icon>waving_hand</mat-icon>
+                  <p class="muted">Démarrez la conversation avec {{ contact.full_name }}.</p>
+                </div>
+              } @else {
+                @for (message of messages(); track message.id) {
+                  <div class="message-row" [class.message-row--mine]="isMine(message)">
+                    <div class="message-bubble">
+                      <p>{{ message.body }}</p>
+                      <span class="message-meta">
+                        {{ formatMessageTime(message.created_at) }}
+                        @if (isMine(message) && message.read_at) {
+                          · Lu
+                        }
+                      </span>
+                    </div>
+                  </div>
+                }
+              }
+            </div>
+          </app-state>
+
+          <form class="composer" [formGroup]="messageForm" (ngSubmit)="send()">
+            <mat-form-field appearance="outline" subscriptSizing="dynamic" class="composer__field">
+              <mat-label>Votre message</mat-label>
+              <input
+                matInput
+                formControlName="body"
+                maxlength="2000"
+                autocomplete="off"
+                placeholder="Écrire un message…"
+              />
+            </mat-form-field>
+            <button
+              mat-flat-button
+              type="submit"
+              class="composer__send"
+              [disabled]="messageForm.invalid || sending()"
+              aria-label="Envoyer le message"
+            >
+              <mat-icon>send</mat-icon>
+            </button>
+          </form>
+        } @else {
+          <div class="empty-chat">
+            <mat-icon>chat_bubble_outline</mat-icon>
+            <h2>Sélectionnez un membre</h2>
+            <p class="muted">
+              Choisissez un contact à gauche pour démarrer une conversation instantanée.
+            </p>
+          </div>
+        }
+      </div>
+    </section>
+  </app-state>
+</div>

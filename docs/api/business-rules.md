@@ -41,6 +41,13 @@
 - Conseils, recettes et menus sont **informatifs** et ne remplacent pas un avis médical ou diététique.
 - Les valeurs nutritionnelles des recettes sont indicatives.
 
+## Messagerie instantanée
+
+- Réservée aux utilisateurs authentifiés et actifs ; un membre ne peut pas s'envoyer de message à lui-même ni écrire à un compte désactivé/introuvable.
+- Le corps du message est nettoyé des espaces superflus, limité à 2 000 caractères et ne peut pas être vide.
+- Un utilisateur ne voit que les conversations auxquelles il participe ; marquer comme lu ne concerne que les messages qui lui sont adressés.
+- Les nouveaux messages et accusés de lecture sont diffusés en temps réel par WebSocket aux deux participants ; le JWT est vérifié à la connexion.
+
 ## Authentification et sécurité
 
 - Mots de passe hachés bcrypt ; jamais de stockage en clair ni de retour dans les schémas API.

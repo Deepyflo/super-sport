@@ -1,6 +1,6 @@
 # Modèle de données
 
-15 tables PostgreSQL/SQLAlchemy. Diagrammes : `erd.png` (entité-association) et `relational-schema.png` (schéma relationnel avec clés et cardinalités).
+16 tables PostgreSQL/SQLAlchemy. Diagrammes : `erd.png` (entité-association) et `relational-schema.png` (schéma relationnel avec clés et cardinalités) — les PNG couvrent le modèle initial ; la table `messages` ajoutée pour la messagerie est détaillée ci-dessous.
 
 ## Utilisateurs et comptes
 
@@ -40,6 +40,12 @@ Cardinalités : `users (1)—(0..N) challenge_participations`, `challenges (1)�
 
 Cardinalités : `users (1)—(0..N) measurements`, `users (1)—(0..N) goals`.
 
+## Messagerie instantanée
+
+- **messages** : `id` PK, `sender_id` FK→users, `recipient_id` FK→users, `body` (texte), `created_at`, `read_at` (nullable). Index composite `(sender_id, recipient_id, created_at)` pour l'historique des conversations.
+
+Cardinalités : `users (1)—(0..N) messages` comme expéditeur et `users (1)—(0..N) messages` comme destinataire.
+
 ## Nutrition
 
 - **nutrition_tips** : `id` PK, `title`, `content`, `category`, `icon`, `tip_date` UQ.
@@ -49,6 +55,6 @@ Tables de référence indépendantes (pas de FK).
 
 ## Règles de suppression
 
-- Suppression en cascade (`ON DELETE CASCADE`) pour les données rattachées à un utilisateur (abonnements, paiements, réservations, participations, mesures, objectifs).
+- Suppression en cascade (`ON DELETE CASCADE`) pour les données rattachées à un utilisateur (abonnements, paiements, réservations, participations, mesures, objectifs, messages).
 - `SET NULL` pour les références facultatives (`programs.coach_id`, `live_classes.coach_id`, `live_classes.gym_id`).
 - `CASCADE` de `programs` vers `exercises`, de `subscriptions` vers `payments`, de `live_classes` vers `bookings`.

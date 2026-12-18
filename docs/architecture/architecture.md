@@ -21,7 +21,7 @@ backend/app/
 ├── main.py              Application FastAPI, CORS, mapping DomainError → HTTP, lifespan (create_all + seed)
 ├── core/                config, sécurité JWT/bcrypt, dépendances, exceptions, horloge UTC
 ├── database/            engine/session SQLAlchemy, Base, seed de démonstration
-├── models/              modèles ORM (15 tables)
+├── models/              modèles ORM (16 tables)
 ├── schemas/             schémas Pydantic d'entrée/sortie
 ├── repositories/        requêtes SQLAlchemy et CRUD uniquement
 ├── services/            règles métier, orchestration, validations, transactions
@@ -52,6 +52,7 @@ frontend/src/app/
 └── features/
     ├── landing, auth, dashboard, subscriptions, coaching
     ├── live-classes, gyms, challenges, health, nutrition
+    ├── messaging           (page de chat, service HTTP + WebSocket temps réel)
     ├── profile, users
     └── chaque dossier contient page(s) .ts/.html/.css et service API dédié
 ```
@@ -64,12 +65,12 @@ frontend/src/app/
 
 Routes :
 - `/`, `/login`, `/register` (guards invité) ;
-- `/app/*` protégé par `authGuard` : `dashboard`, `subscriptions`, `coaching`, `coaching/:id`, `classes`, `gyms`, `gyms/:slug`, `challenges`, `health`, `nutrition`, `profile`, `users` (`roleGuard('ADMIN')`).
+- `/app/*` protégé par `authGuard` : `dashboard`, `messaging`, `subscriptions`, `coaching`, `coaching/:id`, `classes`, `gyms`, `gyms/:slug`, `challenges`, `health`, `nutrition`, `profile`, `users` (`roleGuard('ADMIN')`).
 
 ## 4. Configuration et exécution
 
 - Variables d'environnement préfixées `SUPERSPORT_` (voir `app/core/config.py`) : `DATABASE_URL`, `JWT_SECRET`, `SEED_DEMO_DATA`, `ENVIRONMENT`, `CORS_ORIGINS`.
-- Docker Compose : `db` (PostgreSQL 16 + volume + healthcheck), `backend` (image Python 3.12 installée avec `uv`, attend `db`), `frontend` (build Node 24 puis Nginx 1.27 qui sert le SPA et proxifie `/api/`).
+- Docker Compose : `db` (PostgreSQL 16 + volume + healthcheck), `backend` (image Python 3.12 installée avec `uv`, attend `db`), `frontend` (build Node 24 puis Nginx 1.27 qui sert le SPA et proxifie `/api/`, y compris l'upgrade WebSocket pour la messagerie).
 - En-têtes de sécurité Nginx : `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`.
 
 ## 5. Choix techniques
@@ -78,3 +79,4 @@ Routes :
 - SQLite en mémoire pour les tests (`StaticPool`) avec `TestClient` sans lifespan Postgres.
 - Paiement simulé : carte se terminant par `0000` refusée, sinon acceptée ; aucun numéro complet stocké (uniquement `last4`).
 - Aucune dépendance d'animation Angular ; animations CSS discrètes.
+- Messagerie instantanée : persistance SQLAlchemy (`messages`), diffusion temps réel via WebSocket FastAPI (`app/core/realtime.py`) et fallback HTTP pour l'envoi/historique.
