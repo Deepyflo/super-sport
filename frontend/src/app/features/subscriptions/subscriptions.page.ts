@@ -97,6 +97,9 @@ export class SubscriptionsPage implements OnInit {
   chooseRenewal(subscription: Subscription): void {
     this.feedback.set(null);
     this.selection.set({ mode: 'renew', subscription });
+    setTimeout(() => {
+      document.getElementById('payment-selection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
   }
 
   closeSelection(): void {

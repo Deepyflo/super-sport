@@ -57,6 +57,11 @@ export class ClassesPage implements OnInit {
   readonly cities = computed(() =>
     [...new Set(this.gyms().map((gym) => gym.city))].sort((a, b) => a.localeCompare(b, 'fr')),
   );
+  readonly gymsForCity = computed(() =>
+    this.cityFilter()
+      ? this.gyms().filter((gym) => gym.city === this.cityFilter())
+      : [],
+  );
 
   readonly formatDate = formatDate;
 
@@ -119,14 +124,16 @@ export class ClassesPage implements OnInit {
         const city = this.route.snapshot.queryParamMap.get('city') ?? '';
         if (gymId) {
           this.gymFilter.set(gymId);
+          const selectedGym = gyms.find((gym) => gym.id === gymId);
+          this.cityFilter.set(selectedGym?.city ?? city);
         } else if (city) {
           this.cityFilter.set(city);
         }
         this.loadClasses();
+        this.loadBookings();
       },
-      error: () => undefined,
+      error: () => this.loadAll(),
     });
-    this.loadAll();
   }
 
   loadAll(): void {
@@ -172,6 +179,15 @@ export class ClassesPage implements OnInit {
 
   applyFilters(): void {
     this.loadClasses();
+  }
+
+  selectGym(gymId: number | null): void {
+    this.gymFilter.set(gymId);
+    const selectedGym = this.gyms().find((gym) => gym.id === gymId);
+    if (selectedGym) {
+      this.cityFilter.set(selectedGym.city);
+    }
+    this.applyFilters();
   }
 
   typeLabel(type: string): string {

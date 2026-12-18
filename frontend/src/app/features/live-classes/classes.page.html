@@ -102,9 +102,13 @@
     </mat-form-field>
     <mat-form-field appearance="outline">
       <mat-label>Salle</mat-label>
-      <mat-select [value]="gymFilter()" (selectionChange)="gymFilter.set($event.value); cityFilter.set(''); applyFilters()">
+      <mat-select
+        [value]="gymFilter()"
+        [disabled]="!cityFilter()"
+        (selectionChange)="selectGym($event.value)"
+      >
         <mat-option [value]="null">Toutes les salles</mat-option>
-        @for (gym of gyms(); track gym.id) {
+        @for (gym of gymsForCity(); track gym.id) {
           <mat-option [value]="gym.id">{{ gym.name }}</mat-option>
         }
       </mat-select>

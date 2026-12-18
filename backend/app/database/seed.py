@@ -94,8 +94,6 @@ def _plans(db: Session) -> None:
 
 
 def _gyms(db: Session) -> dict[str, Gym]:
-    if db.scalar(select(func.count(Gym.id))):
-        return {gym.slug: gym for gym in db.scalars(select(Gym)).all()}
     gyms = [
         Gym(
             name="Super SPORT République",
@@ -111,6 +109,21 @@ def _gyms(db: Session) -> dict[str, Gym]:
             capacity=180,
             image_url="/assets/gyms/paris.svg",
             phone="01 44 55 66 77",
+        ),
+        Gym(
+            name="Super SPORT Bastille",
+            slug="paris-bastille",
+            description="Une salle fictive du 11e arrondissement dédiée au cardio, à la musculation et aux cours collectifs.",
+            address="24 boulevard Beaumarchais",
+            city="Paris",
+            postal_code="75011",
+            latitude=48.8539,
+            longitude=2.3687,
+            opening_hours={"lun-ven": "06:30 - 23:00", "sam": "08:00 - 21:00", "dim": "09:00 - 19:00"},
+            equipment=["Musculation", "Cardio", "HIIT", "Studio Pilates", "Casiers"],
+            capacity=150,
+            image_url="/assets/gyms/paris.svg",
+            phone="01 45 67 78 89",
         ),
         Gym(
             name="Super SPORT Part-Dieu",
@@ -158,9 +171,13 @@ def _gyms(db: Session) -> dict[str, Gym]:
             phone="03 20 55 66 77",
         ),
     ]
-    db.add_all(gyms)
+    existing = {gym.slug: gym for gym in db.scalars(select(Gym)).all()}
+    missing = [gym for gym in gyms if gym.slug not in existing]
+    db.add_all(missing)
     db.flush()
-    return {gym.slug: gym for gym in gyms}
+    if missing:
+        existing.update({gym.slug: gym for gym in missing})
+    return existing
 
 
 def _programs(db: Session, users: dict[str, User]) -> None:
@@ -326,42 +343,68 @@ def _programs(db: Session, users: dict[str, User]) -> None:
 
 
 def _classes(db: Session, users: dict[str, User], gyms: dict[str, Gym]) -> None:
-    if db.scalar(select(func.count(LiveClass.id))):
-        return
     coaches = [users["coach"], users["karim"], users["lea"]]
     gym_slugs = list(gyms.keys())
     today = datetime.now(UTC).replace(hour=0, minute=0, second=0, microsecond=0)
-    plan = [
-        (ClassType.HIIT, "HIIT Brûle-graisses", False, 18, "Studio 1"),
-        (ClassType.YOGA, "Yoga Flow", False, 15, "Studio yoga"),
-        (ClassType.CROSSFIT, "CrossFit WOD", False, 16, "Box"),
-        (ClassType.ZUMBA, "Zumba Party", False, 24, "Grand studio"),
-        (ClassType.PILATES, "Pilates Mat", True, 30, "En ligne"),
-        (ClassType.STRENGTH, "Musculation guidée", False, 12, "Plateau"),
-        (ClassType.ABS_GLUTES, "Abdos & Fessiers", True, 40, "En ligne"),
-        (ClassType.CARDIO, "Cardio Boxe", False, 20, "Studio 2"),
-    ]
-    index = 0
-    for day in range(7):
-        for slot, hour in enumerate((7, 12, 18)):
-            class_type, title, online, capacity, room = plan[(index + slot) % len(plan)]
-            start = today + timedelta(days=day, hours=hour)
-            db.add(
-                LiveClass(
-                    title=title,
-                    class_type=class_type,
-                    coach_id=coaches[index % len(coaches)].id,
-                    gym_id=None if online else gyms[gym_slugs[index % len(gym_slugs)]].id,
-                    is_online=online,
-                    start_at=start,
-                    duration_min=45,
-                    capacity=capacity,
-                    room=room,
-                    description=f"{title} animé par un coach Super SPORT. Pensez à arriver 10 minutes en avance.",
-                    stream_url="https://super-sport.example/live" if online else None,
+    if not db.scalar(select(func.count(LiveClass.id))):
+        plan = [
+            (ClassType.HIIT, "HIIT Brûle-graisses", False, 18, "Studio 1"),
+            (ClassType.YOGA, "Yoga Flow", False, 15, "Studio yoga"),
+            (ClassType.CROSSFIT, "CrossFit WOD", False, 16, "Box"),
+            (ClassType.ZUMBA, "Zumba Party", False, 24, "Grand studio"),
+            (ClassType.PILATES, "Pilates Mat", True, 30, "En ligne"),
+            (ClassType.STRENGTH, "Musculation guidée", False, 12, "Plateau"),
+            (ClassType.ABS_GLUTES, "Abdos & Fessiers", True, 40, "En ligne"),
+            (ClassType.CARDIO, "Cardio Boxe", False, 20, "Studio 2"),
+        ]
+        index = 0
+        for day in range(7):
+            for slot, hour in enumerate((7, 12, 18)):
+                class_type, title, online, capacity, room = plan[(index + slot) % len(plan)]
+                start = today + timedelta(days=day, hours=hour)
+                db.add(
+                    LiveClass(
+                        title=title,
+                        class_type=class_type,
+                        coach_id=coaches[index % len(coaches)].id,
+                        gym_id=None if online else gyms[gym_slugs[index % len(gym_slugs)]].id,
+                        is_online=online,
+                        start_at=start,
+                        duration_min=45,
+                        capacity=capacity,
+                        room=room,
+                        description=f"{title} animé par un coach Super SPORT. Pensez à arriver 10 minutes en avance.",
+                        stream_url="https://super-sport.example/live" if online else None,
+                    )
                 )
-            )
-            index += 1
+                index += 1
+
+    bastille = gyms.get("paris-bastille")
+    if bastille:
+        existing_titles = set(
+            db.scalars(select(LiveClass.title).where(LiveClass.gym_id == bastille.id)).all()
+        )
+        bastille_classes = [
+            ("HIIT Bastille Express", ClassType.HIIT, 18, 18, "Studio HIIT"),
+            ("Pilates Bastille", ClassType.PILATES, 12, 19, "Studio Pilates"),
+        ]
+        for title, class_type, capacity, hour, room in bastille_classes:
+            if title not in existing_titles:
+                db.add(
+                    LiveClass(
+                        title=title,
+                        class_type=class_type,
+                        coach_id=coaches[0].id,
+                        gym_id=bastille.id,
+                        is_online=False,
+                        start_at=today + timedelta(days=2, hours=hour),
+                        duration_min=45,
+                        capacity=capacity,
+                        room=room,
+                        description=f"{title} animé par un coach Super SPORT à la salle Bastille.",
+                        stream_url=None,
+                    )
+                )
 
 
 def _challenges(db: Session) -> None:

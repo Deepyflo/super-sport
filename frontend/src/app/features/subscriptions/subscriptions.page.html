@@ -48,7 +48,7 @@
 
     <!-- Panneau de paiement simulé -->
     @if (selection(); as sel) {
-      <section class="card payment-panel" aria-live="polite">
+      <section id="payment-selection" class="card payment-panel" aria-live="polite">
         <div class="row row--between">
           <h2><mat-icon>credit_card</mat-icon> {{ selectedTitle() }}</h2>
           <button mat-icon-button type="button" aria-label="Fermer" (click)="closeSelection()">
