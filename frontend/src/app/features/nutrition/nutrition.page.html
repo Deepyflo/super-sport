@@ -35,8 +35,13 @@
           <div>
             <h2><mat-icon>water_drop</mat-icon> Hydratation</h2>
             <p class="muted">
-              Buvez environ <strong>1,5 à 2 L d'eau par jour</strong>, et davantage autour de vos séances
-              (environ 500 ml par heure d'effort). Adaptez selon la chaleur et votre soif.
+              @if (hydrationTarget(); as target) {
+                Selon votre poids et votre IMC, votre repère indicatif est d'environ <strong>{{ target | number:'1.1-1' }} L d'eau par jour</strong>
+                ({{ hydrationRate() }} ml/kg), à ajuster selon la chaleur, l'effort et la soif.
+              } @else {
+                Ajoutez une mesure poids/taille pour adapter votre repère d'hydratation à votre IMC.
+                À défaut, visez environ <strong>1,5 à 2 L d'eau par jour</strong>, à ajuster selon la chaleur et votre soif.
+              }
             </p>
           </div>
         </div>

@@ -7,6 +7,8 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { ActivatedRoute } from '@angular/router';
 
 import { AuthService } from '../../core/auth/auth.service';
 import { extractErrorMessage, formatDate } from '../../core/http-error';
@@ -25,6 +27,7 @@ import { LiveClassService } from './live-class.service';
     MatInputModule,
     MatSelectModule,
     MatSlideToggleModule,
+    MatDatepickerModule,
     StateBlockComponent,
   ],
   templateUrl: './classes.page.html',
@@ -34,6 +37,7 @@ export class ClassesPage implements OnInit {
   private readonly service = inject(LiveClassService);
   private readonly gymsService = inject(GymService);
   private readonly snackBar = inject(MatSnackBar);
+  private readonly route = inject(ActivatedRoute);
   private readonly fb = inject(NonNullableFormBuilder);
   readonly auth = inject(AuthService);
 
@@ -47,7 +51,12 @@ export class ClassesPage implements OnInit {
   readonly typeFilter = signal<string>('');
   readonly modeFilter = signal<string>('all');
   readonly gymFilter = signal<number | null>(null);
+  readonly cityFilter = signal('');
   readonly showCreateForm = signal(false);
+
+  readonly cities = computed(() =>
+    [...new Set(this.gyms().map((gym) => gym.city))].sort((a, b) => a.localeCompare(b, 'fr')),
+  );
 
   readonly formatDate = formatDate;
 
@@ -71,7 +80,8 @@ export class ClassesPage implements OnInit {
     class_type: ['HIIT', Validators.required],
     is_online: [false],
     gym_id: [null as number | null],
-    start_at: ['', Validators.required],
+    start_date: [null as Date | null, Validators.required],
+    start_time: ['09:00', Validators.required],
     duration_min: [45, [Validators.required, Validators.min(15), Validators.max(180)]],
     capacity: [20, [Validators.required, Validators.min(1), Validators.max(200)]],
     room: [''],
@@ -102,7 +112,20 @@ export class ClassesPage implements OnInit {
   });
 
   ngOnInit(): void {
-    this.gymsService.list().subscribe({ next: (gyms) => this.gyms.set(gyms), error: () => undefined });
+    this.gymsService.list().subscribe({
+      next: (gyms) => {
+        this.gyms.set(gyms);
+        const gymId = Number(this.route.snapshot.queryParamMap.get('gym_id'));
+        const city = this.route.snapshot.queryParamMap.get('city') ?? '';
+        if (gymId) {
+          this.gymFilter.set(gymId);
+        } else if (city) {
+          this.cityFilter.set(city);
+        }
+        this.loadClasses();
+      },
+      error: () => undefined,
+    });
     this.loadAll();
   }
 
@@ -123,7 +146,14 @@ export class ClassesPage implements OnInit {
       })
       .subscribe({
         next: (classes) => {
-          this.classes.set(classes);
+          let filtered = classes;
+          if (this.cityFilter() && !this.gymFilter()) {
+            const cityGymIds = new Set(
+              this.gyms().filter((gym) => gym.city === this.cityFilter()).map((gym) => gym.id),
+            );
+            filtered = filtered.filter((item) => item.gym_id !== null && cityGymIds.has(item.gym_id));
+          }
+          this.classes.set(filtered);
           this.loading.set(false);
         },
         error: (err) => {
@@ -214,7 +244,7 @@ export class ClassesPage implements OnInit {
         class_type: value.class_type,
         gym_id: value.is_online ? null : value.gym_id,
         is_online: value.is_online,
-        start_at: new Date(value.start_at).toISOString(),
+        start_at: this.combineStartAt(value.start_date, value.start_time),
         duration_min: Number(value.duration_min),
         capacity: Number(value.capacity),
         room: value.room,
@@ -228,7 +258,8 @@ export class ClassesPage implements OnInit {
             class_type: 'HIIT',
             is_online: false,
             gym_id: null,
-            start_at: '',
+            start_date: null,
+            start_time: '09:00',
             duration_min: 45,
             capacity: 20,
             room: '',
@@ -240,5 +271,13 @@ export class ClassesPage implements OnInit {
         error: (err) =>
           this.snackBar.open(extractErrorMessage(err, 'Création impossible'), 'Fermer', { duration: 5000 }),
       });
+  }
+
+  private combineStartAt(date: Date | null, time: string): string {
+    if (!date) return '';
+    const [hours, minutes] = time.split(':').map(Number);
+    const start = new Date(date);
+    start.setHours(hours || 0, minutes || 0, 0, 0);
+    return start.toISOString();
   }
 }

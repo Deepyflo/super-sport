@@ -6,6 +6,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatDatepickerModule } from '@angular/material/datepicker';
 
 import { AuthService } from '../../core/auth/auth.service';
 import { extractErrorMessage, formatDate, formatHeight } from '../../core/http-error';
@@ -22,6 +23,7 @@ import { HealthService } from './health.service';
     MatIconModule,
     MatInputModule,
     MatSelectModule,
+    MatDatepickerModule,
     StateBlockComponent,
   ],
   templateUrl: './health.page.html',
@@ -55,7 +57,7 @@ export class HealthPage implements OnInit {
     target_value: [null as number | null, [Validators.required, Validators.min(1)]],
     current_value: [null as number | null, [Validators.min(0)]],
     unit: ['kg', Validators.required],
-    deadline: [''],
+    deadline: [null as Date | null],
   });
 
   readonly unitOptions = ['kg', 'reps', 'sec', 'km', 'min'];
@@ -171,16 +173,23 @@ export class HealthPage implements OnInit {
         target_value: Number(value.target_value),
         current_value: Number(value.current_value ?? 0),
         unit: value.unit,
-        deadline: value.deadline || null,
+        deadline: value.deadline ? this.toDateString(value.deadline) : null,
       })
       .subscribe({
         next: (goal) => {
           this.goals.set([goal, ...this.goals()]);
-          this.goalForm.reset({ title: '', target_value: null, current_value: null, unit: 'kg', deadline: '' });
+          this.goalForm.reset({ title: '', target_value: null, current_value: null, unit: 'kg', deadline: null });
           this.snackBar.open('Objectif ajouté !', 'OK', { duration: 3000 });
         },
         error: (err) => this.snackBar.open(extractErrorMessage(err), 'Fermer', { duration: 4500 }),
       });
+  }
+
+  private toDateString(value: Date): string {
+    const year = value.getFullYear();
+    const month = String(value.getMonth() + 1).padStart(2, '0');
+    const day = String(value.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
   }
 
   achieveGoal(goal: Goal): void {

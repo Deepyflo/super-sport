@@ -30,8 +30,14 @@
           </mat-select>
         </mat-form-field>
         <mat-form-field appearance="outline">
-          <mat-label>Date et heure</mat-label>
-          <input matInput type="datetime-local" formControlName="start_at" required />
+          <mat-label>Date du cours</mat-label>
+          <input matInput [matDatepicker]="classDatePicker" formControlName="start_date" required />
+          <mat-datepicker-toggle matIconSuffix [for]="classDatePicker"></mat-datepicker-toggle>
+          <mat-datepicker #classDatePicker></mat-datepicker>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Heure du cours</mat-label>
+          <input matInput type="time" formControlName="start_time" required />
         </mat-form-field>
         <mat-form-field appearance="outline">
           <mat-label>Salle</mat-label>
@@ -86,8 +92,17 @@
       </mat-select>
     </mat-form-field>
     <mat-form-field appearance="outline">
+      <mat-label>Ville</mat-label>
+      <mat-select [value]="cityFilter()" (selectionChange)="cityFilter.set($event.value); gymFilter.set(null); applyFilters()">
+        <mat-option value="">Toutes les villes</mat-option>
+        @for (city of cities(); track city) {
+          <mat-option [value]="city">{{ city }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field appearance="outline">
       <mat-label>Salle</mat-label>
-      <mat-select [value]="gymFilter()" (selectionChange)="gymFilter.set($event.value); applyFilters()">
+      <mat-select [value]="gymFilter()" (selectionChange)="gymFilter.set($event.value); cityFilter.set(''); applyFilters()">
         <mat-option [value]="null">Toutes les salles</mat-option>
         @for (gym of gyms(); track gym.id) {
           <mat-option [value]="gym.id">{{ gym.name }}</mat-option>

@@ -10,7 +10,7 @@
           <h1>{{ d.gym.name }}</h1>
           <p class="muted">{{ d.gym.description }}</p>
           <div class="row">
-            <a mat-flat-button routerLink="/app/classes"><mat-icon>event</mat-icon> Voir le planning</a>
+            <a mat-flat-button routerLink="/app/classes" [queryParams]="{ gym_id: d.gym.id, city: d.gym.city }"><mat-icon>event</mat-icon> Voir le planning</a>
             <a mat-stroked-button routerLink="/app/subscriptions">Choisir une formule</a>
           </div>
         </div>
