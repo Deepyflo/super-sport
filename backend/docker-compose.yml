@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgres:18
+    container_name: super-sport-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: supersport
+      POSTGRES_PASSWORD: supersport
+      POSTGRES_DB: supersport
+    ports:
+      - "5432:5432"
+    volumes:
+      # Postgres 18 : le PGDATA par défaut est /var/lib/postgresql/18/docker
+      # On monte donc le volume sur /var/lib/postgresql
+      - supersport-db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U supersport -d supersport"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  supersport-db-data:
