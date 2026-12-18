@@ -34,7 +34,21 @@
   --ss-radius-sm: 12px;
   --ss-shadow: 0 10px 30px rgba(20, 20, 20, 0.08);
   --ss-font: 'Inter', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
-  --ss-font-display: 'Bebas Neue', 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --ss-font-display: var(--ss-font);
+
+  /* Typographie Material unifiée avec le reste de l'application */
+  --mat-sys-body-large-font: var(--ss-font);
+  --mat-sys-body-medium-font: var(--ss-font);
+  --mat-sys-body-small-font: var(--ss-font);
+  --mat-sys-label-large-font: var(--ss-font);
+  --mat-sys-label-medium-font: var(--ss-font);
+  --mat-sys-label-small-font: var(--ss-font);
+  --mat-sys-title-large-font: var(--ss-font);
+  --mat-sys-title-medium-font: var(--ss-font);
+  --mat-sys-title-small-font: var(--ss-font);
+  --mat-sys-headline-large-font: var(--ss-font);
+  --mat-sys-headline-medium-font: var(--ss-font);
+  --mat-sys-headline-small-font: var(--ss-font);
 
   --mdc-filled-button-container-color: var(--ss-red);
   --mdc-protected-button-label-text-color: var(--ss-red);
@@ -55,6 +69,24 @@ body {
   font-size: 16px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: var(--ss-font);
+}
+
+.mat-mdc-button-base,
+.mat-mdc-menu-item,
+.mat-mdc-form-field,
+.mat-mdc-select,
+.mat-mdc-option,
+.mat-mdc-dialog-title,
+.mat-mdc-dialog-content,
+.mat-mdc-snack-bar-label {
+  font-family: var(--ss-font);
 }
 
 h1,

@@ -54,9 +54,42 @@
   align-items: center;
   flex-wrap: wrap;
 }
-.progress-form mat-form-field { max-width: 210px; }
-.progress-form ::ng-deep .mdc-text-field { background: rgba(255, 255, 255, 0.06); }
-.progress-form ::ng-deep input { color: #fff; }
+.progress-form mat-form-field {
+  width: 250px;
+  max-width: 100%;
+}
+
+/* Champ lisible sur la carte sombre : texte, label et contour clairs */
+.progress-form ::ng-deep .mat-mdc-text-field-wrapper {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+}
+
+.progress-form ::ng-deep .mdc-floating-label,
+.progress-form ::ng-deep .mat-mdc-floating-label {
+  color: #FFFFFF !important;
+}
+
+.progress-form ::ng-deep input.mat-mdc-input-element {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF;
+  caret-color: #FFFFFF;
+  color-scheme: dark;
+  opacity: 1;
+}
+
+.progress-form ::ng-deep .mdc-notched-outline__leading,
+.progress-form ::ng-deep .mdc-notched-outline__notch,
+.progress-form ::ng-deep .mdc-notched-outline__trailing {
+  border-color: rgba(255, 255, 255, 0.75) !important;
+}
+
+.progress-form ::ng-deep .mat-mdc-form-field.mat-focused .mdc-notched-outline__leading,
+.progress-form ::ng-deep .mat-mdc-form-field.mat-focused .mdc-notched-outline__notch,
+.progress-form ::ng-deep .mat-mdc-form-field.mat-focused .mdc-notched-outline__trailing {
+  border-color: #FFFFFF !important;
+  border-width: 2px !important;
+}
 
 .mascot-hint { color: #FFF5F6; font-size: 0.9rem; margin: 4px 0 8px; }
 .challenge-hero button[mat-flat-button] { align-self: flex-start; }
