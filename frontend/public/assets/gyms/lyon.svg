@@ -1,8 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" role="img" aria-label="Salle Super SPORT Lyon Part-Dieu">
-  <defs><linearGradient id="ly" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e3a8a"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient></defs>
-  <rect width="400" height="220" fill="url(#ly)"/>
-  <circle cx="66" cy="52" r="26" fill="#FFF5F6" opacity=".85"/>
-  <g fill="#141414" opacity=".85"><rect x="130" y="78" width="34" height="104" rx="6"/><rect x="172" y="48" width="42" height="134" rx="6"/><rect x="222" y="92" width="34" height="90" rx="6"/><rect x="264" y="64" width="38" height="118" rx="6"/></g>
-  <path d="M0 182h400v38H0Z" fill="#141414"/>
-  <g fill="#fff"><text x="20" y="42" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800">SUPER SPORT</text><text x="20" y="64" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#bae6fd">LYON PART-DIEU</text></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" role="img" aria-label="Salle Super SPORT Lyon Part-Dieu, panorama de Fourvière et de la tour Part-Dieu">
+  <defs>
+    <linearGradient id="lyon-sky" x2="0" y2="1"><stop stop-color="#bdd6e0"/><stop offset=".64" stop-color="#ead9c5"/><stop offset="1" stop-color="#d2c1ae"/></linearGradient>
+    <linearGradient id="lyon-river" x2="0" y2="1"><stop stop-color="#668f9b"/><stop offset="1" stop-color="#456c78"/></linearGradient>
+  </defs>
+  <rect width="400" height="220" fill="url(#lyon-sky)"/>
+  <circle cx="73" cy="48" r="19" fill="#f6e1bb" opacity=".78"/>
+  <path d="M0 125c43-34 75-45 114-36 37 8 53-4 93-16 38-11 60 8 91 5 38-4 64-24 102-11v97H0z" fill="#8a968e" opacity=".62"/>
+  <path d="M0 149h82v-32h44v32h29v-40h40v40h30v-25h42v25h35v-34h47v34h51v71H0z" fill="#9d8b7b"/>
+  <path d="M0 157h400v63H0z" fill="url(#lyon-river)"/>
+  <path d="M0 163c90-8 169 6 249 0s105-10 151-3" fill="none" stroke="#a9c4c6" stroke-width="2" opacity=".7"/>
+  <path d="M49 147l31-60 31 60z" fill="#b9a58b"/>
+  <path d="M59 119h42l-21-35z" fill="#e4d3b8"/><path d="M63 119h34v6H63z" fill="#796f63"/>
+  <path d="M68 123v24h25v-24z" fill="#d2c2a8"/>
+  <path d="M76 146v-13a5 5 0 0 1 10 0v13" fill="#6f6a61"/>
+  <path d="M73 105l7-14 7 14z" fill="#7f8d83"/>
+  <path d="M285 153V69l9-13 9 13v84z" fill="#52616a"/>
+  <path d="M282 70h24v7h-24zm1 72h21v6h-21z" fill="#d9c9b8"/>
+  <path d="M288 78h12v59h-12z" fill="#70858b"/>
+  <path d="M290 81v53m8-53v53" stroke="#d7dddc" stroke-width="1.5" opacity=".7"/>
+  <path d="M275 153h38v5h-38z" fill="#645c53"/>
+  <path d="M128 145h34v-25h27v25h25v-30h30v30h16v-22h17v22z" fill="#776d65"/>
+  <g fill="#e8d7c1"><path d="M139 126h7v10h-7zm13 0h7v10h-7zm45-1h8v12h-8zm19-3h8v12h-8zm26 0h8v12h-8zm17 0h7v12h-7z"/></g>
+  <path d="M19 174h88" stroke="#d4e0dd" stroke-width="2" opacity=".6"/>
+  <text x="20" y="33" fill="#fff" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="2">SUPER SPORT</text>
+  <text x="20" y="52" fill="#34464b" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1">LYON · PART-DIEU</text>
 </svg>
