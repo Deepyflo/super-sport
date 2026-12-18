@@ -11,7 +11,7 @@
 .health-main { margin-top: 20px; align-items: start; }
 
 .card h2 { display: flex; align-items: center; gap: 8px; font-size: 1.12rem; margin-bottom: 12px; }
-.card h2 mat-icon { color: var(--ss-orange); }
+.card h2 mat-icon { color: var(--ss-red); }
 
 .chart { width: 100%; height: auto; display: block; margin-top: 8px; }
 

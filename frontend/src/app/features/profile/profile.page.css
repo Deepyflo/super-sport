@@ -3,12 +3,12 @@
   align-items: center;
   gap: 20px;
   margin-bottom: 20px;
-  background: linear-gradient(135deg, #0f172a, #1e293b);
-  color: #f8fafc;
+  background: linear-gradient(135deg, #141414, #A60321);
+  color: #FFFFFF;
   border: 0;
 }
 .profile-banner h2 { color: #fff; margin-bottom: 2px; }
-.profile-banner p { color: #cbd5e1; margin-bottom: 8px; }
+.profile-banner p { color: #E5E5E5; margin-bottom: 8px; }
 
 .avatar-big {
   display: inline-flex;
@@ -17,7 +17,7 @@
   width: 74px;
   height: 74px;
   border-radius: 50%;
-  background: var(--ss-orange);
+  background: var(--ss-red);
   color: #fff;
   font-size: 1.5rem;
   font-weight: 800;
@@ -27,4 +27,4 @@
 .profile-grid { align-items: start; }
 
 .card h2 { display: flex; align-items: center; gap: 8px; font-size: 1.12rem; margin-bottom: 12px; }
-.card h2 mat-icon { color: var(--ss-orange); }
+.card h2 mat-icon { color: var(--ss-red); }

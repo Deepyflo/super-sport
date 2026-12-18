@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" role="img" aria-label="Salle Super SPORT Marseille Vieux-Port">
   <defs><linearGradient id="ma" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c4a6e"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs>
   <rect width="400" height="220" fill="url(#ma)"/>
-  <circle cx="330" cy="50" r="30" fill="#fde68a"/>
+  <circle cx="330" cy="50" r="30" fill="#FFF5F6"/>
   <path d="M0 150c50-16 100-16 150 0s100 16 150 0 70-12 100-6v76H0Z" fill="#075985" opacity=".75"/>
-  <path d="M150 168h110l-18 22h-74ZM204 92v76" fill="#f8fafc"/>
-  <path d="M214 100l46 58h-46Z" fill="#ff6b00"/>
+  <path d="M150 168h110l-18 22h-74ZM204 92v76" fill="#FFFFFF"/>
+  <path d="M214 100l46 58h-46Z" fill="#D90429"/>
   <g fill="#fff"><text x="20" y="42" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800">SUPER SPORT</text><text x="20" y="64" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#bae6fd">MARSEILLE VIEUX-PORT</text></g>
 </svg>

@@ -27,7 +27,7 @@
   margin-bottom: 12px;
 }
 
-.card h2 mat-icon { color: var(--ss-orange); }
+.card h2 mat-icon { color: var(--ss-red); }
 
 .progress-label { margin: 8px 0 14px; }
 
@@ -52,14 +52,14 @@
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  color: #e2e8f0;
+  color: #E5E5E5;
 }
 
 .recommendations mat-icon {
   font-size: 19px;
   width: 19px;
   height: 19px;
-  color: var(--ss-yellow);
+  color: #FFFFFF;
   flex: 0 0 auto;
   margin-top: 2px;
 }
@@ -78,11 +78,11 @@
 .quick-link:hover {
   text-decoration: none;
   transform: translateY(-2px);
-  border-color: var(--ss-orange);
+  border-color: var(--ss-red);
 }
 
 .quick-link strong { flex: 1 1 auto; }
-.quick-link > mat-icon { color: #94a3b8; }
+.quick-link > mat-icon { color: #8C8C8C; }
 
 @media (max-width: 1024px) {
   .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

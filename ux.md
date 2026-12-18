@@ -12,22 +12,26 @@
 
 | Token | Valeur | Usage |
 | --- | --- | --- |
-| `--ss-navy` | `#0f172a` | Fond sombre, titres, navigation |
-| `--ss-orange` | `#ff6b00` | Couleur primaire, actions, accents |
-| `--ss-orange-dark` | `#ea580c` | Survol / texte accent |
-| `--ss-yellow` | `#facc15` | Récompenses, XP, mise en avant |
-| `--ss-bg` | `#f8fafc` | Fond de l'application |
-| `--ss-border` | `#e2e8f0` | Bordures des cartes |
-| `--ss-text` / `--ss-slate` | `#0f172a` / `#64748b` | Texte principal / secondaire |
+| `--ss-red` | `#D90429` | Couleur primaire, actions, accents |
+| `--ss-red-dark` | `#A60321` | Survol / états actifs / dégradés |
+| `--ss-red-soft` | `#FFF5F6` | Fonds secondaires, mises en avant |
+| `--ss-dark` | `#141414` | Fond sombre, titres, navigation |
+| `--ss-error` | `#8E0000` | Erreurs et alertes |
+| `--ss-bg` | `#FFF5F6` | Fond de l'application |
+| `--ss-border` | `#EFD9DD` | Bordures des cartes |
+| `--ss-text` / `--ss-gray` | `#141414` / `#595959` | Texte principal / secondaire |
+| `--ss-surface` | `#FFFFFF` | Surfaces et cartes |
 
-Typographie : pile système (`Segoe UI`, `Inter`, `Roboto`, sans-serif). Rayons : 16 px pour les cartes, 999 px pour les badges et boutons « pill ». Ombres douces.
+Typographie : **Bebas Neue** pour les titres et le wordmark, **Inter** pour le texte courant. Rayons : 18 px pour les cartes, 999 px pour les badges et boutons « pill ». Ombres douces.
+
+Logo retenu : proposition 3 **Energy Bolt** (badge incliné rouge `#D90429 → #A60321`, éclair blanc et haltère sombre `#141414`), décliné dans `app-logo` (marque + wordmark « SUPER » / « SPORT ») et dans `/assets/brand/logo.svg` (favicon).
 
 Angular Material 22 fournit les composants interactifs (boutons, formulaires, sélecteurs, toggles, snackbars) ; le thème prébuilt est surchargé par les tokens Super SPORT dans `src/styles.css`.
 
 ## 3. Composants partagés
 
-- `app-logo` : marque Super SPORT (SVG + nom).
-- `app-mascot` : **Super Fox**, mascotte vectorielle (renard orange et navy) utilisée sur le tableau de bord, les défis et la nutrition.
+- `app-logo` : marque Super SPORT (SVG Energy Bolt + wordmark).
+- `app-mascot` : **Super Fox**, mascotte vectorielle (renard rouge et gris très foncé) utilisée sur le tableau de bord, les défis et la nutrition.
 - `app-state` : blocs chargement / erreur / vide réutilisables.
 - Classes globales : `.page`, `.page-header`, `.card`, `.card--dark`, `.card--accent`, `.grid`, `.badge` (variantes couleur), `.notice`, `.progress`, `.ss-table`, `.form-grid`, `.icon-circle`, `.section`.
 

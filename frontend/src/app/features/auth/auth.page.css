@@ -10,9 +10,9 @@
 }
 
 .auth-aside {
-  background: radial-gradient(circle at 25% 20%, rgba(255, 107, 0, 0.3), transparent 50%),
-    linear-gradient(160deg, #0f172a 0%, #1e293b 100%);
-  color: #f8fafc;
+  background: radial-gradient(circle at 25% 20%, rgba(217, 4, 41, 0.32), transparent 50%),
+    linear-gradient(160deg, #141414 0%, #A60321 100%);
+  color: #FFFFFF;
   padding: 28px 32px;
   display: flex;
   flex-direction: column;
@@ -35,12 +35,12 @@
 }
 
 .auth-aside__content p {
-  color: #cbd5e1;
+  color: #E5E5E5;
   max-width: 360px;
 }
 
 .auth-aside__foot {
-  color: #94a3b8;
+  color: #D9D9D9;
   font-size: 0.82rem;
   margin: 0;
 }
@@ -76,7 +76,7 @@
 .auth-switch {
   text-align: center;
   margin: 16px 0 0;
-  color: var(--ss-slate);
+  color: var(--ss-gray);
   font-size: 0.92rem;
 }
 
@@ -94,8 +94,8 @@
   gap: 2px;
   padding: 10px 6px;
   border-radius: 12px;
-  border: 1px dashed #cbd5e1;
-  background: #f8fafc;
+  border: 1px dashed #D9D9D9;
+  background: #FFF5F6;
   color: var(--ss-text);
   cursor: pointer;
   font-family: inherit;
@@ -103,11 +103,11 @@
 }
 
 .demo-account:hover {
-  border-color: var(--ss-orange);
-  background: #fff7ed;
+  border-color: var(--ss-red);
+  background: #FFF5F6;
 }
 
-.demo-account mat-icon { color: var(--ss-orange-dark); }
+.demo-account mat-icon { color: var(--ss-red-dark); }
 .demo-account span { font-weight: 700; font-size: 0.88rem; }
 .demo-account small { font-size: 0.68rem; }
 

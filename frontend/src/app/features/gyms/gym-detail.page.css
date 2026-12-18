@@ -14,14 +14,14 @@
 
 .detail-grid { align-items: start; }
 .card h2 { display: flex; align-items: center; gap: 8px; font-size: 1.1rem; margin-bottom: 12px; }
-.card h2 mat-icon { color: var(--ss-orange); }
+.card h2 mat-icon { color: var(--ss-red); }
 
 .info-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: 0.93rem; }
 .info-list li { display: flex; align-items: flex-start; gap: 8px; }
-.info-list mat-icon { font-size: 19px; width: 19px; height: 19px; color: var(--ss-orange); flex: 0 0 auto; margin-top: 1px; }
+.info-list mat-icon { font-size: 19px; width: 19px; height: 19px; color: var(--ss-red); flex: 0 0 auto; margin-top: 1px; }
 
 .map-card { padding: 10px; }
-.mini-map { width: 100%; height: 240px; border-radius: 14px; overflow: hidden; z-index: 0; background: #e2e8f0; }
+.mini-map { width: 100%; height: 240px; border-radius: 14px; overflow: hidden; z-index: 0; background: #E5E5E5; }
 
 .class-row { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1px solid var(--ss-border); border-radius: 12px; }
 .class-row p { margin: 2px 0 0; }

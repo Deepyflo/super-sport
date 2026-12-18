@@ -8,7 +8,7 @@
 
 .create-panel { margin-bottom: 20px; }
 .create-panel h2 { display: flex; align-items: center; gap: 8px; font-size: 1.15rem; }
-.create-panel h2 mat-icon { color: var(--ss-orange); }
+.create-panel h2 mat-icon { color: var(--ss-red); }
 
 .day { margin-bottom: 24px; }
 .day__label {
@@ -16,7 +16,7 @@
   text-transform: capitalize;
   margin-bottom: 10px;
   padding-left: 12px;
-  border-left: 4px solid var(--ss-orange);
+  border-left: 4px solid var(--ss-red);
 }
 
 .class-card {
@@ -24,7 +24,7 @@
   gap: 16px;
   padding: 16px;
 }
-.class-card--online { border-left: 4px solid #3b82f6; }
+.class-card--online { border-left: 4px solid var(--ss-red-dark); }
 
 .class-card__time {
   display: flex;
@@ -34,7 +34,7 @@
   min-width: 64px;
   padding: 8px;
   border-radius: 12px;
-  background: #f8fafc;
+  background: #FFF5F6;
   border: 1px solid var(--ss-border);
   text-align: center;
 }
@@ -46,7 +46,7 @@
 .class-card__body .badge mat-icon { font-size: 14px; width: 14px; height: 14px; }
 
 .class-card__foot { margin-top: 10px; }
-.full { color: #b91c1c; font-weight: 600; }
+.full { color: #8E0000; font-weight: 600; }
 
 .booking-row {
   display: flex;
@@ -60,7 +60,7 @@
 .booking-row p { margin: 2px 0 0; }
 
 .card h2 { display: flex; align-items: center; gap: 8px; font-size: 1.1rem; margin-bottom: 12px; }
-.card h2 mat-icon { color: var(--ss-orange); }
+.card h2 mat-icon { color: var(--ss-red); }
 
 @media (max-width: 900px) {
   .filters { grid-template-columns: 1fr; }
