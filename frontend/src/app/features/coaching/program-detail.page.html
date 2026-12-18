@@ -1,0 +1,73 @@
+<div class="page">
+  <a routerLink="/app/coaching" class="back-link"><mat-icon inline>arrow_back</mat-icon> Tous les programmes</a>
+
+  <app-state [loading]="loading()" [error]="error()" loadingText="Chargement du programme…">
+    @if (program(); as p) {
+      <header class="hero-card card card--dark">
+        <div>
+          <div class="row">
+            <span class="badge" [ngClass]="levelClasses[p.level]">{{ levelLabels[p.level] }}</span>
+            <span class="badge badge--orange">
+              <mat-icon>{{ sessionIcons[p.session_type] }}</mat-icon> {{ sessionLabels[p.session_type] }}
+            </span>
+            <span class="badge badge--dark"><mat-icon>schedule</mat-icon> {{ p.duration_min }} min</span>
+          </div>
+          <h1>{{ p.title }}</h1>
+          <p>{{ p.description }}</p>
+          <p class="objective"><mat-icon inline>flag</mat-icon> Objectif : {{ p.objective }}</p>
+        </div>
+      </header>
+
+      @if (error()) {
+        <div class="notice notice--error">
+          {{ error() }} <a routerLink="/app/subscriptions">Découvrir les formules</a>
+        </div>
+      }
+
+      <app-state [loading]="false" [error]="error()" (retry)="ngOnInit()">
+        <section class="grid grid-2 detail-grid">
+          <article class="card">
+            <h2><mat-icon>collections</mat-icon> Illustrations de la séance</h2>
+            <div class="gallery">
+              @for (image of p.images; track image; let i = $index) {
+                <figure>
+                  <img [src]="image" [alt]="'Illustration ' + (i + 1) + ' du programme ' + p.title" loading="lazy" width="220" height="150" />
+                </figure>
+              }
+            </div>
+            @if (p.video_url) {
+              <video [src]="p.video_url" controls preload="none" class="video"></video>
+            } @else {
+              <p class="muted small">Vidéo de démonstration : une seule vidéo maximum par séance, illustrations vectorielles légères fournies.</p>
+            }
+          </article>
+
+          <article class="card">
+            <h2><mat-icon>trending_up</mat-icon> Progression</h2>
+            <p>{{ p.progression }}</p>
+            <hr class="divider" />
+            <h2><mat-icon>format_list_numbered</mat-icon> Exercices ({{ p.exercises.length }})</h2>
+            <ol class="exercise-list">
+              @for (exercise of p.exercises; track exercise.id) {
+                <li>
+                  <div>
+                    <strong>{{ exercise.name }}</strong>
+                    <p class="muted small">{{ exercise.description }}</p>
+                    <div class="row">
+                      <span class="badge">{{ exercise.sets }} séries</span>
+                      <span class="badge badge--orange">{{ exercise.reps }}</span>
+                      @if (exercise.duration_sec) {
+                        <span class="badge badge--blue">{{ exercise.duration_sec }} s</span>
+                      }
+                      <span class="badge"><mat-icon>timer</mat-icon> repos {{ exercise.rest_sec }} s</span>
+                    </div>
+                  </div>
+                </li>
+              }
+            </ol>
+          </article>
+        </section>
+      </app-state>
+    }
+  </app-state>
+</div>

@@ -1,1 +1,86 @@
-# super-sport
+# Super SPORT
+
+Plateforme web de gestion de salles de sport : abonnements, coaching virtuel, cours collectifs en direct, salles géolocalisées, défis quotidiens, suivi physique et conseils nutritionnels.
+
+## Stack
+
+- **Backend** : Python, FastAPI, SQLAlchemy 2.x, PostgreSQL, Pydantic, Pytest (`uv`).
+- **Frontend** : Angular 22, TypeScript strict, Angular Material 22, CSS personnalisé, Leaflet pour la carte des salles (`npm`).
+- **Docker** : `docker compose` lance PostgreSQL, l'API et le frontend servi par Nginx.
+
+## Démarrage avec Docker
+
+```bash
+cp .env.example .env   # facultatif : personnaliser SUPERSPORT_JWT_SECRET
+docker compose up --build
+```
+
+- Frontend : http://localhost:8080
+- API : http://localhost:8000/api
+- Documentation OpenAPI : http://localhost:8000/docs
+- PostgreSQL : `localhost:5432` (base `supersport`)
+
+Au démarrage en mode développement, la base est créée et alimentée avec les données de démonstration (salles, programmes, cours, défis, recettes, utilisateurs).
+
+### Comptes de démonstration (développement uniquement)
+
+| Rôle | Identifiant | Mot de passe |
+| --- | --- | --- |
+| ADMIN | `admin` | `admin` |
+| COACH | `coach` | `coach` |
+| MEMBER | `member` | `member` |
+
+Les mots de passe sont hachés avec bcrypt et ne sont jamais stockés en clair. Le compte `member` démarre sans abonnement actif afin de pouvoir tester la souscription et la simulation de paiement (carte se terminant par `0000` = refus simulé).
+
+## Développement local (sans conteneurs)
+
+```bash
+# Backend
+cd backend
+uv sync
+uv run uvicorn app.main:app --reload --port 8000
+
+# Frontend (proxy /api vers localhost:8000)
+cd frontend
+npm install
+npm start
+```
+
+## Tests
+
+```bash
+cd backend && uv run pytest
+cd frontend && npm run test:ci
+```
+
+- Backend : 19 tests (règles métier santé, authentification/permissions, abonnements et réservations, défis et suivi).
+- Frontend : tests Vitest des services, guards et formulaires.
+
+Les scénarios E2E recommandés sont décrits dans [`docs/api/e2e.md`](docs/api/e2e.md).
+
+## Structure
+
+```text
+backend/app/        routers → services → repositories, models, schemas, core, database
+backend/tests/      unit, functional
+frontend/src/app/   core (auth, guards, modèles), features (pages métier), shared, layouts
+mockups/            maquettes PNG (pages, composants, design system)
+docs/               architecture, base de données, API, règles métier, E2E
+ux.md               principes UX et Design System
+```
+
+## Documentation
+
+- [Architecture](docs/architecture/architecture.md)
+- [Modèle de données](docs/database/data-model.md) et schémas PNG : `docs/database/erd.png`, `docs/database/relational-schema.png`
+- [Endpoints API](docs/api/endpoints.md)
+- [Règles métier](docs/api/business-rules.md)
+- [Authentification et permissions](docs/api/auth-permissions.md)
+- [Scénarios E2E](docs/api/e2e.md)
+- [UX et Design System](ux.md)
+
+## Sécurité et limites
+
+- Les paiements sont **entièrement simulés** : aucune donnée bancaire réelle n'est collectée ni transmise à un établissement bancaire ; seule la fin du numéro fictif (`last4`) est conservée.
+- Le suivi physique et la nutrition fournissent des **estimations indicatives** sans valeur de diagnostic ou de prescription médicale.
+- En production : définir un `SUPERSPORT_JWT_SECRET` long et aléatoire, désactiver `SUPERSPORT_SEED_DEMO_DATA` et changer les comptes de démonstration.

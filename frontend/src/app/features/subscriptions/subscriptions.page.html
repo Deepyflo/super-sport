@@ -1,0 +1,190 @@
+<div class="page">
+  <header class="page-header">
+    <div>
+      <span class="badge badge--orange">Abonnements</span>
+      <h1>Votre formule Super SPORT</h1>
+      <p>Comparez les formules, souscrivez et gérez votre abonnement. Le paiement est entièrement simulé.</p>
+    </div>
+  </header>
+
+  @if (feedback(); as fb) {
+    <div class="notice" [class.notice--success]="fb.type === 'success'" [class.notice--error]="fb.type === 'error'" role="status">
+      {{ fb.text }}
+    </div>
+  }
+
+  <app-state [loading]="loading()" [error]="error()" (retry)="load()">
+    <!-- Abonnement actif -->
+    <section class="card card--accent active-card" aria-label="Abonnement actif">
+      @if (activeSubscription(); as sub) {
+        <div class="row row--between">
+          <div>
+            <span class="badge badge--green">Abonnement actif</span>
+            <h2>{{ sub.plan.name }}</h2>
+            <p class="muted">
+              Du {{ formatDate(sub.start_date) }} au {{ formatDate(sub.end_date) }} ·
+              {{ formatPrice(sub.plan.price_cents) }}/mois ·
+              {{ sub.auto_renew ? 'Renouvellement auto activé' : 'Renouvellement auto désactivé' }}
+            </p>
+          </div>
+          <div class="row">
+            @if (sub.auto_renew) {
+              <button mat-stroked-button type="button" (click)="cancel(sub, false)">Désactiver le renouvellement</button>
+            }
+            <button mat-button color="warn" type="button" (click)="cancel(sub, true)">Annuler maintenant</button>
+          </div>
+        </div>
+      } @else {
+        <div class="row row--between">
+          <div>
+            <span class="badge">Aucun abonnement actif</span>
+            <h2>Choisissez une formule ci-dessous</h2>
+            <p class="muted">Un abonnement actif est nécessaire pour réserver des cours et accéder aux programmes.</p>
+          </div>
+          <mat-icon class="active-card__icon">workspace_premium</mat-icon>
+        </div>
+      }
+    </section>
+
+    <!-- Panneau de paiement simulé -->
+    @if (selection(); as sel) {
+      <section class="card payment-panel" aria-live="polite">
+        <div class="row row--between">
+          <h2><mat-icon>credit_card</mat-icon> {{ selectedTitle() }}</h2>
+          <button mat-icon-button type="button" aria-label="Fermer" (click)="closeSelection()">
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
+        <p class="notice notice--info">
+          Paiement bancaire <strong>simulé</strong> : aucune donnée réelle n'est collectée.
+          Utilisez une carte fictive se terminant par <strong>0000</strong> pour simuler un refus.
+        </p>
+        <form [formGroup]="paymentForm" (ngSubmit)="pay()" class="payment-form">
+          <mat-form-field appearance="outline">
+            <mat-label>Numéro de carte fictif</mat-label>
+            <mat-icon matPrefix>credit_card</mat-icon>
+            <input matInput formControlName="card_number" inputmode="numeric" autocomplete="off" />
+            <mat-hint>Ex. 4242 4242 4242 4242 (acceptée) ou …0000 (refusée)</mat-hint>
+          </mat-form-field>
+          <div class="payment-total">
+            <span class="muted small">Montant simulé</span>
+            <strong>{{ formatPrice(selectedPrice()) }}</strong>
+          </div>
+          @if (sel.mode === 'subscribe') {
+            <mat-slide-toggle formControlName="auto_renew">Renouvellement automatique</mat-slide-toggle>
+          }
+          <button mat-flat-button type="submit" [disabled]="submitting()">
+            {{ submitting() ? 'Traitement simulé…' : 'Payer (simulation)' }}
+          </button>
+        </form>
+      </section>
+    }
+
+    <!-- Formules -->
+    <section class="section">
+      <h2>Comparer les formules</h2>
+      <div class="plans-grid">
+        @for (plan of plans(); track plan.id) {
+          <article class="card plan" [class.plan--current]="activeSubscription()?.plan?.code === plan.code" [style.borderTopColor]="plan.color">
+            <div class="row row--between">
+              <h3>{{ plan.name }}</h3>
+              @if (activeSubscription()?.plan?.code === plan.code) {
+                <span class="badge badge--green">Votre formule</span>
+              } @else if (plan.code === 'PREMIUM') {
+                <span class="badge badge--orange">Populaire</span>
+              }
+            </div>
+            <p class="muted small">{{ plan.description }}</p>
+            <div class="price">{{ formatPrice(plan.price_cents) }}<span>/ mois</span></div>
+            <ul class="features">
+              @for (feature of plan.features; track feature) {
+                <li><mat-icon>check_circle</mat-icon>{{ feature }}</li>
+              }
+              <li><mat-icon>event</mat-icon>{{ plan.max_bookings_per_week >= 999 ? 'Réservations illimitées' : plan.max_bookings_per_week + ' réservations / semaine' }}</li>
+              <li>
+                <mat-icon>{{ plan.has_online_classes ? 'check_circle' : 'cancel' }}</mat-icon>
+                Cours en ligne {{ plan.has_online_classes ? 'inclus' : 'non inclus' }}
+              </li>
+              <li>
+                <mat-icon>{{ plan.has_coaching ? 'check_circle' : 'cancel' }}</mat-icon>
+                Coaching virtuel {{ plan.has_coaching ? 'inclus' : 'limité' }}
+              </li>
+            </ul>
+            <button mat-flat-button type="button" [disabled]="!!activeSubscription()" (click)="choosePlan(plan)">
+              {{ activeSubscription() ? 'Abonnement actif' : 'Choisir ' + plan.name }}
+            </button>
+          </article>
+        }
+      </div>
+    </section>
+
+    <!-- Historique -->
+    <section class="section grid grid-2">
+      <article class="card">
+        <h2>Historique des abonnements</h2>
+        @if (subscriptions().length === 0) {
+          <p class="muted">Aucun abonnement pour le moment.</p>
+        } @else {
+          <div class="table-wrap">
+            <table class="ss-table">
+              <thead>
+                <tr><th>Formule</th><th>Statut</th><th>Période</th><th></th></tr>
+              </thead>
+              <tbody>
+                @for (sub of subscriptions(); track sub.id) {
+                  <tr>
+                    <td><strong>{{ sub.plan.name }}</strong></td>
+                    <td>
+                      <span class="badge"
+                        [class.badge--green]="sub.status === 'ACTIVE'"
+                        [class.badge--orange]="sub.status === 'PENDING'"
+                        [class.badge--red]="sub.status === 'CANCELLED' || sub.status === 'EXPIRED'">
+                        {{ sub.status }}
+                      </span>
+                    </td>
+                    <td class="small">{{ formatDate(sub.start_date) }} → {{ formatDate(sub.end_date) }}</td>
+                    <td>
+                      @if (sub.status !== 'ACTIVE') {
+                        <button mat-stroked-button type="button" (click)="chooseRenewal(sub)">Renouveler</button>
+                      }
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </article>
+
+      <article class="card">
+        <h2>Transactions fictives</h2>
+        @if (payments().length === 0) {
+          <p class="muted">Aucune transaction enregistrée.</p>
+        } @else {
+          <div class="table-wrap">
+            <table class="ss-table">
+              <thead>
+                <tr><th>Référence</th><th>Montant</th><th>Carte</th><th>Statut</th><th>Date</th></tr>
+              </thead>
+              <tbody>
+                @for (payment of payments(); track payment.id) {
+                  <tr>
+                    <td class="small">{{ payment.reference }}</td>
+                    <td>{{ formatPrice(payment.amount_cents) }}</td>
+                    <td>•••• {{ payment.card_last4 }}</td>
+                    <td>
+                      <span class="badge" [class.badge--green]="payment.status === 'SUCCESS'" [class.badge--red]="payment.status === 'DECLINED'">
+                        {{ payment.status }}
+                      </span>
+                    </td>
+                    <td class="small">{{ formatDate(payment.created_at, true) }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </article>
+    </section>
+  </app-state>
+</div>

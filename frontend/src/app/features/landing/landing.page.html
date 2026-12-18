@@ -1,0 +1,130 @@
+<header class="nav">
+  <div class="nav__inner">
+    <app-logo link="/" />
+    <nav class="nav__links" aria-label="Navigation du site">
+      <a href="#features">Fonctionnalités</a>
+      <a href="#plans">Abonnements</a>
+      <a href="#gyms">Nos salles</a>
+    </nav>
+    <div class="nav__actions">
+      <a mat-button routerLink="/login">Connexion</a>
+      <a mat-flat-button routerLink="/register">Essayer Super SPORT</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero__inner">
+    <div class="hero__copy">
+      <span class="hero__pill"><mat-icon>bolt</mat-icon> Salles · Coaching · Défis</span>
+      <h1>Dépassez vos limites,<br /><span>à votre rythme.</span></h1>
+      <p class="hero__lead">
+        Super SPORT réunit vos salles, vos cours collectifs et votre coaching virtuel dans une seule
+        application moderne. Réservez, progressez et relevez le défi chaque jour.
+      </p>
+      <div class="hero__cta">
+        <a mat-flat-button routerLink="/register" class="cta-primary">Commencer gratuitement</a>
+        <a mat-stroked-button href="#plans" class="cta-secondary">Découvrir les formules</a>
+      </div>
+      <div class="hero__stats">
+        <div><strong>4</strong><span>salles en France</span></div>
+        <div><strong>7</strong><span>types de séances</span></div>
+        <div><strong>30</strong><span>défis quotidiens</span></div>
+      </div>
+    </div>
+    <div class="hero__visual">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <app-mascot [size]="260" />
+      <div class="hero__badge hero__badge--xp"><mat-icon>emoji_events</mat-icon> +100 XP</div>
+      <div class="hero__badge hero__badge--live"><mat-icon>sensors</mat-icon> Cours en live</div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="section-block">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Tout en un</span>
+      <h2>Une plateforme complète pour votre forme</h2>
+      <p>Du premier squat au défi du jour, chaque fonctionnalité est pensée pour vous garder motivé.</p>
+    </div>
+    <div class="features-grid">
+      @for (feature of features; track feature.title) {
+        <article class="feature card">
+          <span class="icon-circle"><mat-icon>{{ feature.icon }}</mat-icon></span>
+          <h3>{{ feature.title }}</h3>
+          <p class="muted">{{ feature.text }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section id="plans" class="section-block section-block--alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Abonnements</span>
+      <h2>Choisissez votre formule</h2>
+      <p>Sans engagement. Paiement simulé pour la démonstration.</p>
+    </div>
+    <div class="plans-grid">
+      @for (plan of plans(); track plan.id) {
+        <article class="plan card" [class.plan--featured]="plan.code === 'PREMIUM'">
+          @if (plan.code === 'PREMIUM') {
+            <span class="badge badge--orange plan__tag">Le plus populaire</span>
+          }
+          <h3>{{ plan.name }}</h3>
+          <p class="muted small">{{ plan.description }}</p>
+          <div class="plan__price">
+            {{ formatPrice(plan.price_cents) }}<span>/ mois</span>
+          </div>
+          <ul>
+            @for (item of plan.features; track item) {
+              <li><mat-icon>check_circle</mat-icon>{{ item }}</li>
+            }
+          </ul>
+          <a mat-flat-button class="plan__cta" routerLink="/register">Choisir {{ plan.name }}</a>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section id="gyms" class="section-block">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Nos salles</span>
+      <h2>Quatre salles, une même énergie</h2>
+      <p>Retrouvez nos espaces à Paris, Lyon, Marseille et Lille.</p>
+    </div>
+    <div class="gyms-grid">
+      @for (gym of gyms(); track gym.id) {
+        <article class="gym-card card">
+          <img [src]="gym.image_url" [alt]="'Façade de ' + gym.name" loading="lazy" width="400" height="220" />
+          <div class="gym-card__body">
+            <span class="badge badge--dark">{{ gym.city }}</span>
+            <h3>{{ gym.name }}</h3>
+            <p class="muted small">{{ gym.address }}, {{ gym.postal_code }} {{ gym.city }}</p>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container cta-band__inner">
+    <div>
+      <h2>Prêt à rejoindre la Team Super SPORT ?</h2>
+      <p>Créez votre compte en moins d’une minute et choisissez votre formule.</p>
+    </div>
+    <a mat-flat-button routerLink="/register" class="cta-primary">Créer mon compte</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <app-logo link="/" />
+    <p class="muted small">© {{ 2026 }} Super SPORT — Application de démonstration. Les données bancaires utilisées sont fictives.</p>
+  </div>
+</footer>

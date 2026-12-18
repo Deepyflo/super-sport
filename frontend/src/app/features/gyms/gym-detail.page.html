@@ -1,0 +1,98 @@
+<div class="page">
+  <a routerLink="/app/gyms" class="back-link"><mat-icon inline>arrow_back</mat-icon> Toutes les salles</a>
+
+  <app-state [loading]="loading()" [error]="error()" loadingText="Chargement de la salle…">
+    @if (detail(); as d) {
+      <header class="gym-hero card">
+        <img [src]="d.gym.image_url" [alt]="'Façade de ' + d.gym.name" width="560" height="300" />
+        <div class="gym-hero__body">
+          <span class="badge badge--orange">{{ d.gym.city }}</span>
+          <h1>{{ d.gym.name }}</h1>
+          <p class="muted">{{ d.gym.description }}</p>
+          <div class="row">
+            <a mat-flat-button routerLink="/app/classes"><mat-icon>event</mat-icon> Voir le planning</a>
+            <a mat-stroked-button routerLink="/app/subscriptions">Choisir une formule</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="grid grid-2 detail-grid">
+        <div class="stack">
+          <article class="card">
+            <h2><mat-icon>info</mat-icon> Informations pratiques</h2>
+            <ul class="info-list">
+              <li><mat-icon>place</mat-icon> {{ d.gym.address }}, {{ d.gym.postal_code }} {{ d.gym.city }}</li>
+              <li><mat-icon>phone</mat-icon> {{ d.gym.phone }}</li>
+              <li><mat-icon>groups</mat-icon> Capacité maximale : {{ d.gym.capacity }} personnes</li>
+              <li><mat-icon>my_location</mat-icon> Coordonnées : {{ d.gym.latitude }}, {{ d.gym.longitude }}</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h2><mat-icon>schedule</mat-icon> Horaires d'ouverture</h2>
+            <table class="ss-table">
+              <tbody>
+                @for (item of hours(); track item.day) {
+                  <tr>
+                    <td><strong>{{ item.day }}</strong></td>
+                    <td>{{ item.hours }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </article>
+
+          <article class="card">
+            <h2><mat-icon>fitness_center</mat-icon> Équipements</h2>
+            <div class="row">
+              @for (item of d.gym.equipment; track item) {
+                <span class="badge badge--blue">{{ item }}</span>
+              }
+            </div>
+          </article>
+        </div>
+
+        <div class="stack">
+          <article class="card map-card">
+            <div #miniMap class="mini-map" role="application" aria-label="Localisation de la salle"></div>
+          </article>
+
+          <article class="card">
+            <h2><mat-icon>sports</mat-icon> Coachs associés</h2>
+            @if (d.coaches.length === 0) {
+              <p class="muted">Aucun coach affecté à cette salle pour le moment.</p>
+            } @else {
+              <div class="row">
+                @for (coach of d.coaches; track coach.id) {
+                  <span class="badge badge--dark"><mat-icon inline>person</mat-icon> {{ coach.name }}</span>
+                }
+              </div>
+            }
+          </article>
+
+          <article class="card">
+            <h2><mat-icon>event</mat-icon> Cours à venir dans cette salle</h2>
+            @if (d.upcoming_classes.length === 0) {
+              <p class="muted">Aucun cours programmé prochainement.</p>
+            } @else {
+              <div class="stack">
+                @for (item of d.upcoming_classes; track item.id) {
+                  <div class="class-row">
+                    <span class="badge badge--orange">{{ classLabels[item.class_type] || item.class_type }}</span>
+                    <div>
+                      <strong>{{ item.title }}</strong>
+                      <p class="muted small">
+                        {{ formatDate(item.start_at, true) }} · {{ item.duration_min }} min
+                        @if (item.coach_name) { · {{ item.coach_name }} }
+                      </p>
+                    </div>
+                  </div>
+                }
+              </div>
+            }
+          </article>
+        </div>
+      </section>
+    }
+  </app-state>
+</div>

@@ -1,0 +1,45 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: supersport-db
+    environment:
+      POSTGRES_DB: supersport
+      POSTGRES_USER: supersport
+      POSTGRES_PASSWORD: supersport
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U supersport -d supersport"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    ports:
+      - "5432:5432"
+
+  backend:
+    build:
+      context: ./backend
+    container_name: supersport-backend
+    environment:
+      SUPERSPORT_DATABASE_URL: postgresql+psycopg://supersport:supersport@db:5432/supersport
+      SUPERSPORT_JWT_SECRET: ${SUPERSPORT_JWT_SECRET:-dev-secret-super-sport-change-me-in-production}
+      SUPERSPORT_SEED_DEMO_DATA: "true"
+      SUPERSPORT_ENVIRONMENT: development
+      SUPERSPORT_CORS_ORIGINS: '["http://localhost:8080","http://localhost:4200"]'
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: supersport-frontend
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+
+volumes:
+  postgres_data:

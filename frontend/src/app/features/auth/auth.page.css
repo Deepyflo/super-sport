@@ -1,0 +1,122 @@
+:host {
+  display: block;
+}
+
+.auth-shell {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(300px, 0.9fr) 1.1fr;
+  background: var(--ss-bg);
+}
+
+.auth-aside {
+  background: radial-gradient(circle at 25% 20%, rgba(255, 107, 0, 0.3), transparent 50%),
+    linear-gradient(160deg, #0f172a 0%, #1e293b 100%);
+  color: #f8fafc;
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.auth-aside ::ng-deep .logo__text { color: #fff; }
+
+.auth-aside__content {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 12px;
+}
+
+.auth-aside__content h1 {
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+}
+
+.auth-aside__content p {
+  color: #cbd5e1;
+  max-width: 360px;
+}
+
+.auth-aside__foot {
+  color: #94a3b8;
+  font-size: 0.82rem;
+  margin: 0;
+}
+
+.auth-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 460px;
+  padding: 28px;
+}
+
+.auth-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.auth-card .notice { margin-bottom: 12px; }
+
+.submit-btn {
+  width: 100%;
+  height: 46px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.auth-switch {
+  text-align: center;
+  margin: 16px 0 0;
+  color: var(--ss-slate);
+  font-size: 0.92rem;
+}
+
+.demo-accounts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 14px 0 18px;
+}
+
+.demo-account {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 6px;
+  border-radius: 12px;
+  border: 1px dashed #cbd5e1;
+  background: #f8fafc;
+  color: var(--ss-text);
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.demo-account:hover {
+  border-color: var(--ss-orange);
+  background: #fff7ed;
+}
+
+.demo-account mat-icon { color: var(--ss-orange-dark); }
+.demo-account span { font-weight: 700; font-size: 0.88rem; }
+.demo-account small { font-size: 0.68rem; }
+
+@media (max-width: 860px) {
+  .auth-shell { grid-template-columns: 1fr; }
+  .auth-aside { padding: 18px 20px; gap: 8px; }
+  .auth-aside__content { flex-direction: row; align-items: center; }
+  .auth-aside__content app-mascot { display: none; }
+  .auth-aside__content h1 { font-size: 1.4rem; margin: 0; }
+  .auth-aside__content p { display: none; }
+  .auth-aside__foot { display: none; }
+}

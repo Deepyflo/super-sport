@@ -1,0 +1,144 @@
+<div class="page">
+  <header class="page-header">
+    <div>
+      <span class="badge badge--orange">Espace personnel</span>
+      <h1>Bonjour {{ auth.user()?.first_name || auth.user()?.username }} 👋</h1>
+      <p>Voici votre tableau de bord Super SPORT. Chaque effort compte !</p>
+    </div>
+    @if (auth.isAdmin()) {
+      <a mat-stroked-button routerLink="/app/users"><mat-icon>group</mat-icon> Gérer les utilisateurs</a>
+    }
+  </header>
+
+  <app-state
+    [loading]="loading()"
+    [error]="error()"
+    (retry)="load()"
+    loadingText="Préparation de votre espace…"
+  >
+    @if (summary(); as s) {
+      <section class="stats-grid" aria-label="Indicateurs clés">
+        <article class="card stat">
+          <span class="icon-circle"><mat-icon>bolt</mat-icon></span>
+          <div>
+            <strong>{{ s.user_xp }} XP</strong>
+            <span class="muted small">Niveau {{ s.user_level }}</span>
+          </div>
+        </article>
+        <article class="card stat">
+          <span class="icon-circle icon-circle--blue"><mat-icon>workspace_premium</mat-icon></span>
+          <div>
+            <strong>{{ s.active_subscription ? s.active_subscription.name : 'Aucun' }}</strong>
+            <span class="muted small">
+              @if (s.active_subscription) {
+                Actif jusqu'au {{ formatDate(s.active_subscription.end_date) }}
+              } @else {
+                Abonnement requis pour réserver
+              }
+            </span>
+          </div>
+        </article>
+        <article class="card stat">
+          <span class="icon-circle icon-circle--green"><mat-icon>monitor_weight</mat-icon></span>
+          <div>
+            <strong>{{ s.last_measurement ? s.last_measurement.weight_kg + ' kg' : '—' }}</strong>
+            <span class="muted small">
+              @if (s.last_measurement) {
+                IMC {{ s.last_measurement.bmi }}
+              } @else {
+                Aucune mesure enregistrée
+              }
+            </span>
+          </div>
+        </article>
+        <article class="card stat">
+          <span class="icon-circle"><mat-icon>event_available</mat-icon></span>
+          <div>
+            <strong>{{ s.bookings_count }}</strong>
+            <span class="muted small">Réservation(s) au total</span>
+          </div>
+        </article>
+      </section>
+
+      <section class="grid grid-2 main-grid">
+        <article class="card card--accent">
+          <div class="row row--between">
+            <h2><mat-icon>emoji_events</mat-icon> Défi du jour</h2>
+            <a routerLink="/app/challenges" class="small">Tous les défis →</a>
+          </div>
+          @if (s.today_challenge; as ch) {
+            <h3>{{ ch.title }}</h3>
+            <p class="muted small">Objectif : {{ ch.target_value }} {{ ch.unit }} · +{{ ch.xp_reward }} XP</p>
+            <div class="progress" role="progressbar" [attr.aria-valuenow]="challengePercent()" aria-valuemin="0" aria-valuemax="100">
+              <span [style.width.%]="challengePercent()"></span>
+            </div>
+            <p class="row row--between small progress-label">
+              <span>{{ ch.progress_value }} / {{ ch.target_value }} {{ ch.unit }}</span>
+              <span class="badge" [class.badge--green]="ch.status === 'COMPLETED'" [class.badge--orange]="ch.status === 'IN_PROGRESS'">
+                @switch (ch.status) {
+                  @case ('COMPLETED') { Validé ✓ }
+                  @case ('IN_PROGRESS') { En cours }
+                  @default { À rejoindre }
+                }
+              </span>
+            </p>
+            <a mat-flat-button routerLink="/app/challenges">
+              {{ ch.status === 'COMPLETED' ? 'Voir mes défis' : (ch.status === 'IN_PROGRESS' ? 'Continuer le défi' : 'Rejoindre le défi') }}
+            </a>
+          } @else {
+            <p class="muted">Aucun défi prévu aujourd'hui.</p>
+          }
+        </article>
+
+        <article class="card">
+          <div class="row row--between">
+            <h2><mat-icon>event</mat-icon> Prochaine réservation</h2>
+            <a routerLink="/app/classes" class="small">Planning →</a>
+          </div>
+          @if (s.next_booking; as booking) {
+            <h3>{{ booking.title }}</h3>
+            <p class="muted small">
+              {{ formatDate(booking.start_at, true) }}
+              @if (booking.coach_name) { · {{ booking.coach_name }} }
+              @if (booking.is_online) { · En ligne } @else if (booking.gym_name) { · {{ booking.gym_name }} }
+            </p>
+            <div class="row">
+              <span class="badge badge--green">Confirmée</span>
+              <a mat-stroked-button routerLink="/app/classes">Gérer mes réservations</a>
+            </div>
+          } @else {
+            <p class="muted">Vous n'avez pas de cours réservé pour le moment.</p>
+            <a mat-flat-button routerLink="/app/classes">Réserver un cours</a>
+          }
+        </article>
+      </section>
+
+      <section class="section">
+        <article class="card card--dark coach-card">
+          <app-mascot [size]="110" />
+          <div>
+            <h2>Les conseils de Super Fox</h2>
+            <ul class="recommendations">
+              @for (item of s.recommendations; track item) {
+                <li><mat-icon>check_circle</mat-icon>{{ item }}</li>
+              }
+            </ul>
+          </div>
+        </article>
+      </section>
+
+      <section class="section">
+        <h2>Accès rapides</h2>
+        <div class="grid grid-3 quick-grid">
+          @for (link of quickLinks; track link.path) {
+            <a class="card quick-link" [routerLink]="link.path">
+              <span class="icon-circle"><mat-icon>{{ link.icon }}</mat-icon></span>
+              <strong>{{ link.label }}</strong>
+              <mat-icon aria-hidden="true">arrow_forward</mat-icon>
+            </a>
+          }
+        </div>
+      </section>
+    }
+  </app-state>
+</div>

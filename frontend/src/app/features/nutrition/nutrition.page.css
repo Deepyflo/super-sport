@@ -1,0 +1,50 @@
+.tip-layout { align-items: stretch; margin-top: 16px; }
+
+.tip-card { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.tip-card__head { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 10px; flex-wrap: wrap; }
+.tip-card h2 { color: #fff; margin: 4px 0 0; }
+.tip-card p { color: #e2e8f0; margin: 0; font-size: 1rem; }
+
+.hydration-card h2 { display: flex; align-items: center; gap: 8px; font-size: 1.15rem; margin-bottom: 6px; }
+.hydration-card h2 mat-icon { color: #2563eb; }
+.hydration-scale {
+  display: flex;
+  gap: 6px;
+  margin: 12px 0 8px;
+  color: #3b82f6;
+  flex-wrap: wrap;
+}
+
+.section-head { margin-bottom: 14px; align-items: flex-end; }
+.section-head h2 { margin-bottom: 2px; }
+.meal-filter { max-width: 220px; }
+
+.recipe-grid { margin-top: 6px; }
+.recipe { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.recipe__banner { position: relative; height: 120px; background: linear-gradient(135deg, #dcfce7, #fef9c3); }
+.recipe__banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.recipe__tag { position: absolute; top: 10px; left: 10px; }
+.recipe__body { padding: 16px; display: flex; flex-direction: column; gap: 6px; flex: 1 1 auto; }
+.recipe__body h3 { margin: 0; }
+.recipe__body p { margin: 0; }
+
+.macros { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 0.8rem; color: var(--ss-slate); }
+.macros strong { color: var(--ss-navy); }
+
+details { margin-top: 4px; font-size: 0.88rem; }
+summary { cursor: pointer; font-weight: 700; color: var(--ss-orange-dark); padding: 4px 0; }
+details h4 { margin: 10px 0 4px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ss-slate); }
+details ul, details ol { margin: 0; padding-left: 18px; }
+details li { margin-bottom: 3px; }
+
+.card > h2 { display: flex; align-items: center; gap: 8px; font-size: 1.12rem; margin-bottom: 12px; }
+.card > h2 mat-icon { color: var(--ss-orange); }
+
+.tip-item { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border: 1px solid var(--ss-border); border-radius: 12px; }
+.tip-item p { margin: 2px 0 4px; }
+
+@media (max-width: 620px) {
+  .section-head { align-items: stretch; }
+  .meal-filter { max-width: none; }
+  .hydration-card .row { flex-direction: column; align-items: flex-start; }
+}

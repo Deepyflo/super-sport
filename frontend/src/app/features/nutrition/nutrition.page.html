@@ -1,0 +1,126 @@
+<div class="page">
+  <header class="page-header">
+    <div>
+      <span class="badge badge--orange">Nutrition</span>
+      <h1>Conseils nutrition du jour</h1>
+      <p>Des repères simples, des recettes équilibrées et des astuces d'hydratation pour accompagner vos entraînements.</p>
+    </div>
+  </header>
+
+  <p class="notice notice--info">
+    <mat-icon inline>info</mat-icon> Ces conseils sont informatifs et ne remplacent pas un suivi médical ou diététique personnalisé.
+  </p>
+
+  <app-state [loading]="loading()" [error]="error()" (retry)="load()">
+    <section class="grid grid-2 tip-layout">
+      @if (tip(); as t) {
+        <article class="card card--dark tip-card">
+          <div class="tip-card__head">
+            <span class="icon-circle icon-circle--dark"><mat-icon>{{ t.icon }}</mat-icon></span>
+            <span class="badge badge--yellow">Conseil du jour · {{ formatDate(t.tip_date) }}</span>
+          </div>
+          <h2>{{ t.title }}</h2>
+          <p>{{ t.content }}</p>
+          <span class="badge badge--dark">{{ t.category }}</span>
+        </article>
+      } @else {
+        <article class="card">
+          <p class="muted">Aucun conseil disponible aujourd'hui.</p>
+        </article>
+      }
+
+      <article class="card hydration-card">
+        <div class="row">
+          <app-mascot [size]="100" />
+          <div>
+            <h2><mat-icon>water_drop</mat-icon> Hydratation</h2>
+            <p class="muted">
+              Buvez environ <strong>1,5 à 2 L d'eau par jour</strong>, et davantage autour de vos séances
+              (environ 500 ml par heure d'effort). Adaptez selon la chaleur et votre soif.
+            </p>
+          </div>
+        </div>
+        <div class="hydration-scale" aria-hidden="true">
+          @for (glass of [1, 2, 3, 4, 5, 6, 7, 8]; track glass) {
+            <mat-icon>local_drink</mat-icon>
+          }
+        </div>
+        <p class="muted small">8 verres d'eau répartis dans la journée = un bon réflexe.</p>
+      </article>
+    </section>
+
+    <section class="section">
+      <div class="row row--between section-head">
+        <div>
+          <h2>Recettes équilibrées</h2>
+          <p class="muted">Des idées de repas simples avec leurs valeurs nutritionnelles indicatives.</p>
+        </div>
+        <mat-form-field appearance="outline" class="meal-filter" subscriptSizing="dynamic">
+          <mat-label>Type de repas</mat-label>
+          <mat-select [value]="mealType()" (selectionChange)="onMealChange($event.value)">
+            @for (item of mealFilters; track item.value) {
+              <mat-option [value]="item.value">{{ item.label }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <div class="grid grid-3 recipe-grid">
+        @for (recipe of recipes(); track recipe.id) {
+          <article class="card recipe">
+            <div class="recipe__banner">
+              <img [src]="recipe.image_url" [alt]="'Illustration de ' + recipe.title" loading="lazy" />
+              <span class="badge badge--orange recipe__tag">{{ mealLabels[recipe.meal_type] || recipe.meal_type }}</span>
+            </div>
+            <div class="recipe__body">
+              <h3>{{ recipe.title }}</h3>
+              <p class="muted small">{{ recipe.description }}</p>
+              <div class="macros">
+                <span><strong>{{ recipe.calories }}</strong> kcal</span>
+                <span><strong>{{ recipe.protein_g }} g</strong> protéines</span>
+                <span><strong>{{ recipe.carbs_g }} g</strong> glucides</span>
+                <span><strong>{{ recipe.fat_g }} g</strong> lipides</span>
+              </div>
+              <p class="muted small"><mat-icon inline>schedule</mat-icon> Préparation : {{ recipe.prep_min }} min</p>
+              <details>
+                <summary>Voir la recette</summary>
+                <h4>Ingrédients</h4>
+                <ul>
+                  @for (ingredient of recipe.ingredients; track ingredient) {
+                    <li>{{ ingredient }}</li>
+                  }
+                </ul>
+                <h4>Préparation</h4>
+                <ol>
+                  @for (step of recipe.steps; track step) {
+                    <li>{{ step }}</li>
+                  }
+                </ol>
+              </details>
+            </div>
+          </article>
+        } @empty {
+          <p class="muted">Aucune recette pour ce filtre.</p>
+        }
+      </div>
+    </section>
+
+    <section class="section">
+      <article class="card">
+        <h2><mat-icon>lightbulb</mat-icon> Tous les conseils</h2>
+        <div class="grid grid-2 tips-list">
+          @for (item of tips(); track item.id) {
+            <div class="tip-item">
+              <span class="icon-circle icon-circle--green"><mat-icon>{{ item.icon }}</mat-icon></span>
+              <div>
+                <strong>{{ item.title }}</strong>
+                <p class="muted small">{{ item.content }}</p>
+                <span class="muted small">{{ formatDate(item.tip_date) }} · {{ item.category }}</span>
+              </div>
+            </div>
+          }
+        </div>
+      </article>
+    </section>
+  </app-state>
+</div>

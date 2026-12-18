@@ -1,0 +1,49 @@
+.gyms-layout {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.map-card { padding: 10px; }
+.map {
+  width: 100%;
+  height: 460px;
+  border-radius: 14px;
+  overflow: hidden;
+  z-index: 0;
+  background: #e2e8f0;
+}
+
+.gyms-side { display: flex; flex-direction: column; gap: 16px; }
+
+.gym-item {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  color: var(--ss-text);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.gym-item:hover { border-color: var(--ss-orange); transform: translateY(-1px); }
+.gym-item--active { border: 2px solid var(--ss-orange); }
+
+.gym-item img { width: 110px; height: auto; object-fit: cover; flex: 0 0 auto; }
+.gym-item__body { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px 10px 0; align-items: flex-start; min-width: 0; }
+
+.selected-card h2 { font-size: 1.2rem; margin: 0; }
+.info-list { list-style: none; padding: 0; margin: 0 0 12px; display: flex; flex-direction: column; gap: 8px; font-size: 0.92rem; }
+.info-list li { display: flex; align-items: flex-start; gap: 8px; }
+.info-list mat-icon { font-size: 19px; width: 19px; height: 19px; color: var(--ss-orange); flex: 0 0 auto; margin-top: 1px; }
+.equipment { margin-bottom: 14px; }
+.selected-card a[mat-flat-button] { width: 100%; }
+
+@media (max-width: 1000px) {
+  .gyms-layout { grid-template-columns: 1fr; }
+  .map { height: 340px; }
+}

@@ -1,0 +1,19 @@
+.create-card { margin-bottom: 20px; }
+.create-card h2 { display: flex; align-items: center; gap: 8px; font-size: 1.15rem; }
+.create-card h2 mat-icon { color: var(--ss-orange); }
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+}
+.filters mat-form-field { flex: 1 1 200px; }
+
+.table-card { padding: 8px 8px 4px; }
+.role-select { width: 130px; font-size: 0.85rem; }
+.row-inactive { opacity: 0.62; }
+
+td .badge { margin-left: 6px; }

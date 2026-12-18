@@ -1,0 +1,47 @@
+.back-link { display: inline-flex; align-items: center; gap: 4px; margin-bottom: 14px; font-weight: 600; }
+
+.hero-card {
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: #f8fafc;
+  border: 0;
+}
+.hero-card h1 { margin: 14px 0 8px; color: #fff; }
+.hero-card p { color: #cbd5e1; max-width: 760px; }
+.hero-card .objective { color: #fde68a; font-weight: 600; margin-bottom: 0; }
+.hero-card .badge mat-icon { font-size: 14px; width: 14px; height: 14px; }
+
+.detail-grid { align-items: start; }
+
+.card h2 { display: flex; align-items: center; gap: 8px; font-size: 1.1rem; margin-bottom: 12px; }
+.card h2 mat-icon { color: var(--ss-orange); }
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.gallery figure { margin: 0; border-radius: 12px; overflow: hidden; background: #fff7ed; border: 1px solid var(--ss-border); }
+.gallery img { display: block; width: 100%; height: 110px; object-fit: cover; }
+
+.video { width: 100%; border-radius: 12px; margin-top: 8px; max-height: 280px; }
+
+.exercise-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; counter-reset: ex; }
+.exercise-list li { display: flex; gap: 12px; padding: 12px; border: 1px solid var(--ss-border); border-radius: 12px; counter-increment: ex; }
+.exercise-list li::before {
+  content: counter(ex);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--ss-navy);
+  color: var(--ss-yellow);
+  font-weight: 800;
+  font-size: 0.82rem;
+  flex: 0 0 auto;
+}
+.exercise-list p { margin: 2px 0 6px; }
+.exercise-list .badge mat-icon { font-size: 13px; width: 13px; height: 13px; }

@@ -1,0 +1,83 @@
+<div class="page">
+  <header class="page-header">
+    <div>
+      <span class="badge badge--orange">Coaching virtuel</span>
+      <h1>Programmes sportifs en ligne</h1>
+      <p>Musculation, cardio, yoga, pilates, gymnastique, sans matériel ou bike : trouvez la séance qui vous correspond.</p>
+    </div>
+  </header>
+
+  <div class="notice notice--info">
+    <strong>Accès selon votre formule :</strong> les programmes Débutant sont inclus dès BASIC, les Intermédiaires dès PREMIUM
+    et les Avancés avec KING. <a routerLink="/app/subscriptions">Voir les formules</a>
+  </div>
+
+  <section class="filters card card--flat" aria-label="Filtres">
+    <div>
+      <h3>Niveau</h3>
+      <mat-button-toggle-group
+        [value]="level()"
+        (change)="setLevel($event.value)"
+        aria-label="Filtrer par niveau"
+      >
+        <mat-button-toggle value="">Tous</mat-button-toggle>
+        @for (item of levels; track item) {
+          <mat-button-toggle [value]="item">{{ levelLabels[item] }}</mat-button-toggle>
+        }
+      </mat-button-toggle-group>
+    </div>
+    <div>
+      <h3>Type de séance</h3>
+      <div class="type-chips">
+        <button type="button" class="type-chip" [class.type-chip--active]="sessionType() === ''" (click)="setSession('')">
+          <mat-icon>apps</mat-icon> Tous
+        </button>
+        @for (type of sessionTypes; track type) {
+          <button
+            type="button"
+            class="type-chip"
+            [class.type-chip--active]="sessionType() === type"
+            (click)="setSession(type)"
+          >
+            <mat-icon>{{ sessionIcons[type] }}</mat-icon> {{ sessionLabels[type] }}
+          </button>
+        }
+      </div>
+    </div>
+  </section>
+
+  <app-state
+    [loading]="loading()"
+    [error]="error()"
+    [empty]="programs().length === 0"
+    emptyIcon="fitness_center"
+    emptyText="Aucun programme ne correspond à ces filtres."
+    (retry)="load()"
+  >
+    <section class="grid grid-3 program-grid">
+      @for (program of programs(); track program.id) {
+        <article class="card program-card">
+          <div class="program-card__media">
+            <img [src]="program.images[0] || '/assets/coaching/exercise-1.svg'" [alt]="'Illustration : ' + program.title" loading="lazy" />
+            <span class="badge program-card__badge" [ngClass]="levelClasses[program.level]">
+              {{ levelLabels[program.level] }}
+            </span>
+          </div>
+          <div class="program-card__body">
+            <div class="row">
+              <span class="badge badge--dark">
+                <mat-icon>{{ sessionIcons[program.session_type] }}</mat-icon>
+                {{ sessionLabels[program.session_type] }}
+              </span>
+              <span class="muted small"><mat-icon inline>schedule</mat-icon> {{ program.duration_min }} min</span>
+            </div>
+            <h3>{{ program.title }}</h3>
+            <p class="muted small">{{ program.description }}</p>
+            <p class="objective"><mat-icon inline>flag</mat-icon> {{ program.objective }}</p>
+            <a mat-stroked-button [routerLink]="['/app/coaching', program.id]">Découvrir le programme</a>
+          </div>
+        </article>
+      }
+    </section>
+  </app-state>
+</div>

@@ -1,0 +1,60 @@
+<div class="page">
+  <header class="page-header">
+    <div>
+      <span class="badge badge--orange">Nos salles</span>
+      <h1>Quatre salles Super SPORT en France</h1>
+      <p>Explorez la carte interactive, cliquez sur un repère et découvrez équipements, horaires et cours.</p>
+    </div>
+  </header>
+
+  <app-state [loading]="loading()" [error]="error()" (retry)="ngOnInit()">
+    <section class="gyms-layout">
+      <div class="map-card card">
+        <div #map class="map" role="application" aria-label="Carte interactive des salles Super SPORT"></div>
+      </div>
+
+      <aside class="gyms-side">
+        <div class="stack">
+          @for (gym of gyms(); track gym.id) {
+            <button
+              type="button"
+              class="gym-item card"
+              [class.gym-item--active]="selected()?.id === gym.id"
+              (click)="selectGym(gym)"
+              [attr.aria-pressed]="selected()?.id === gym.id"
+            >
+              <img [src]="gym.image_url" [alt]="'Façade de ' + gym.name" loading="lazy" width="140" height="96" />
+              <span class="gym-item__body">
+                <span class="badge badge--dark">{{ gym.city }}</span>
+                <strong>{{ gym.name }}</strong>
+                <span class="muted small">{{ gym.address }}, {{ gym.postal_code }} {{ gym.city }}</span>
+                <span class="muted small">{{ gym.equipment.slice(0, 3).join(' · ') }}</span>
+              </span>
+            </button>
+          }
+        </div>
+
+        @if (selected(); as gym) {
+          <article class="card card--accent selected-card">
+            <div class="row row--between">
+              <h2>{{ gym.name }}</h2>
+              <span class="badge badge--orange">{{ gym.city }}</span>
+            </div>
+            <p class="muted">{{ gym.description }}</p>
+            <ul class="info-list">
+              <li><mat-icon>place</mat-icon> {{ gym.address }}, {{ gym.postal_code }} {{ gym.city }}</li>
+              <li><mat-icon>phone</mat-icon> {{ gym.phone }}</li>
+              <li><mat-icon>groups</mat-icon> Capacité maximale : {{ gym.capacity }} personnes</li>
+            </ul>
+            <div class="row equipment">
+              @for (item of gym.equipment; track item) {
+                <span class="badge badge--blue">{{ item }}</span>
+              }
+            </div>
+            <a mat-flat-button [routerLink]="['/app/gyms', gym.slug]">Voir la page de la salle</a>
+          </article>
+        }
+      </aside>
+    </section>
+  </app-state>
+</div>

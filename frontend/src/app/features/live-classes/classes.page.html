@@ -1,0 +1,206 @@
+<div class="page">
+  <header class="page-header">
+    <div>
+      <span class="badge badge--orange">Cours collectifs</span>
+      <h1>Planning des cours en direct</h1>
+      <p>Cours en salle ou diffusés en ligne : réservez votre place selon votre formule d'abonnement.</p>
+    </div>
+    @if (auth.isStaff()) {
+      <button mat-flat-button type="button" (click)="showCreateForm.set(!showCreateForm())">
+        <mat-icon>{{ showCreateForm() ? 'close' : 'add' }}</mat-icon>
+        {{ showCreateForm() ? 'Fermer' : 'Proposer un cours' }}
+      </button>
+    }
+  </header>
+
+  @if (auth.isStaff() && showCreateForm()) {
+    <section class="card card--accent create-panel">
+      <h2><mat-icon>add_circle</mat-icon> Nouveau cours collectif</h2>
+      <form [formGroup]="createForm" (ngSubmit)="createClass()" class="form-grid">
+        <mat-form-field appearance="outline">
+          <mat-label>Titre du cours</mat-label>
+          <input matInput formControlName="title" required />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Type de cours</mat-label>
+          <mat-select formControlName="class_type">
+            @for (type of classTypes; track type.value) {
+              <mat-option [value]="type.value">{{ type.label }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Date et heure</mat-label>
+          <input matInput type="datetime-local" formControlName="start_at" required />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Salle</mat-label>
+          <mat-select formControlName="gym_id" [disabled]="createForm.controls.is_online.value">
+            @for (gym of gyms(); track gym.id) {
+              <mat-option [value]="gym.id">{{ gym.name }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+        <div class="row full">
+          <mat-slide-toggle formControlName="is_online">Cours diffusé en ligne</mat-slide-toggle>
+        </div>
+        <mat-form-field appearance="outline">
+          <mat-label>Durée (min)</mat-label>
+          <input matInput type="number" formControlName="duration_min" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Capacité</mat-label>
+          <input matInput type="number" formControlName="capacity" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Salle / studio</mat-label>
+          <input matInput formControlName="room" placeholder="Studio 1 ou En ligne" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Description</mat-label>
+          <input matInput formControlName="description" />
+        </mat-form-field>
+        <div class="full">
+          <button mat-flat-button type="submit">Créer le cours</button>
+        </div>
+      </form>
+    </section>
+  }
+
+  <section class="card card--flat filters" aria-label="Filtres du planning">
+    <mat-form-field appearance="outline">
+      <mat-label>Type de cours</mat-label>
+      <mat-select [value]="typeFilter()" (selectionChange)="typeFilter.set($event.value); applyFilters()">
+        <mat-option value="">Tous les cours</mat-option>
+        @for (type of classTypes; track type.value) {
+          <mat-option [value]="type.value">{{ type.label }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Mode</mat-label>
+      <mat-select [value]="modeFilter()" (selectionChange)="modeFilter.set($event.value); applyFilters()">
+        <mat-option value="all">Présentiel et en ligne</mat-option>
+        <mat-option value="onsite">En salle uniquement</mat-option>
+        <mat-option value="online">En ligne uniquement</mat-option>
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Salle</mat-label>
+      <mat-select [value]="gymFilter()" (selectionChange)="gymFilter.set($event.value); applyFilters()">
+        <mat-option [value]="null">Toutes les salles</mat-option>
+        @for (gym of gyms(); track gym.id) {
+          <mat-option [value]="gym.id">{{ gym.name }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </section>
+
+  <app-state [loading]="loading()" [error]="error()" [empty]="classes().length === 0" emptyIcon="event_busy" emptyText="Aucun cours à venir avec ces filtres." (retry)="loadClasses()">
+    <section class="planning">
+      @for (group of groups(); track group.key) {
+        <div class="day">
+          <h2 class="day__label">{{ group.label }}</h2>
+          <div class="grid grid-2">
+            @for (item of group.items; track item.id) {
+              <article class="card class-card" [class.class-card--online]="item.is_online">
+                <div class="class-card__time">
+                  <strong>{{ time(item.start_at) }}</strong>
+                  <span class="muted small">{{ item.duration_min }} min</span>
+                </div>
+                <div class="class-card__body">
+                  <div class="row">
+                    <span class="badge" [class.badge--blue]="item.is_online" [class.badge--orange]="!item.is_online">
+                      <mat-icon>{{ item.is_online ? 'sensors' : 'location_on' }}</mat-icon>
+                      {{ item.is_online ? 'En ligne' : (item.gym_name || 'En salle') }}
+                    </span>
+                    <span class="badge badge--dark">{{ typeLabel(item.class_type) }}</span>
+                  </div>
+                  <h3>{{ item.title }}</h3>
+                  <p class="muted small">
+                    <mat-icon inline>person</mat-icon> {{ item.coach_name || 'Coach Super SPORT' }}
+                    @if (item.room) { · {{ item.room }} }
+                  </p>
+                  <p class="muted small">{{ item.description }}</p>
+                  <div class="row row--between class-card__foot">
+                    <span class="small" [class.muted]="item.spots_left > 0" [class.full]="item.spots_left === 0">
+                      {{ item.booked_count }} / {{ item.capacity }} inscrits ·
+                      <strong>{{ item.spots_left }} place(s) restante(s)</strong>
+                    </span>
+                    @if (item.is_booked) {
+                      <button
+                        mat-stroked-button
+                        color="warn"
+                        type="button"
+                        [disabled]="busyClassId() === item.id"
+                        (click)="cancelForClass(item)"
+                      >
+                        Annuler ma place
+                      </button>
+                    } @else {
+                      <button
+                        mat-flat-button
+                        type="button"
+                        [disabled]="busyClassId() === item.id || item.spots_left === 0"
+                        (click)="book(item)"
+                      >
+                        {{ item.spots_left === 0 ? 'Complet' : (busyClassId() === item.id ? 'Réservation…' : 'Réserver') }}
+                      </button>
+                    }
+                  </div>
+                </div>
+              </article>
+            }
+          </div>
+        </div>
+      }
+    </section>
+  </app-state>
+
+  <section class="section grid grid-2">
+    <article class="card">
+      <h2><mat-icon>event_available</mat-icon> Mes prochains cours</h2>
+      @if (upcomingBookings().length === 0) {
+        <p class="muted">Aucune réservation à venir. Choisissez un cours dans le planning !</p>
+      } @else {
+        <div class="stack">
+          @for (booking of upcomingBookings(); track booking.id) {
+            <div class="booking-row">
+              <div>
+                <strong>{{ booking.live_class?.title }}</strong>
+                <p class="muted small">
+                  {{ formatDate(booking.live_class?.start_at, true) }} ·
+                  {{ booking.live_class?.is_online ? 'En ligne' : (booking.live_class?.gym_name || 'En salle') }}
+                </p>
+              </div>
+              <button mat-stroked-button color="warn" type="button" [disabled]="busyClassId() === booking.live_class_id" (click)="cancelBooking(booking)">
+                Annuler
+              </button>
+            </div>
+          }
+        </div>
+      }
+    </article>
+
+    <article class="card">
+      <h2><mat-icon>history</mat-icon> Historique des réservations</h2>
+      @if (pastBookings().length === 0) {
+        <p class="muted">Aucune réservation passée ou annulée.</p>
+      } @else {
+        <div class="stack">
+          @for (booking of pastBookings(); track booking.id) {
+            <div class="booking-row">
+              <div>
+                <strong>{{ booking.live_class?.title }}</strong>
+                <p class="muted small">{{ formatDate(booking.live_class?.start_at, true) }}</p>
+              </div>
+              <span class="badge" [class.badge--red]="booking.status === 'CANCELLED'" [class.badge--green]="booking.status !== 'CANCELLED'">
+                {{ booking.status === 'CANCELLED' ? 'Annulée' : booking.status }}
+              </span>
+            </div>
+          }
+        </div>
+      }
+    </article>
+  </section>
+</div>

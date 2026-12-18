@@ -1,0 +1,99 @@
+<div class="page">
+  <header class="page-header">
+    <div>
+      <span class="badge badge--orange">Mon profil</span>
+      <h1>Informations personnelles</h1>
+      <p>Mettez à jour vos informations et votre mot de passe en toute sécurité.</p>
+    </div>
+  </header>
+
+  @if (auth.user(); as user) {
+    <section class="card card--dark profile-banner">
+      <span class="avatar-big">{{ (user.first_name.charAt(0) + user.last_name.charAt(0)).trim().toUpperCase() || user.username.slice(0, 2).toUpperCase() }}</span>
+      <div>
+        <h2>{{ user.first_name || user.username }} {{ user.last_name }}</h2>
+        <p class="muted">{{ user.username }} · {{ user.email }}</p>
+        <div class="row">
+          <span class="badge badge--yellow">{{ user.role }}</span>
+          <span class="badge badge--dark">{{ user.xp }} XP · Niveau {{ user.level }}</span>
+          <span class="badge badge--dark">Membre depuis le {{ formatDate(user.created_at) }}</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid grid-2 profile-grid">
+      <article class="card">
+        <h2><mat-icon>person</mat-icon> Modifier mes informations</h2>
+        <form [formGroup]="profileForm" (ngSubmit)="saveProfile()" class="form-grid">
+          <mat-form-field appearance="outline">
+            <mat-label>Prénom</mat-label>
+            <input matInput formControlName="first_name" />
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Nom</mat-label>
+            <input matInput formControlName="last_name" />
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Adresse e-mail</mat-label>
+            <input matInput type="email" formControlName="email" required />
+            @if (profileForm.controls.email.touched && profileForm.controls.email.invalid) {
+              <mat-error>Adresse e-mail invalide</mat-error>
+            }
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Téléphone</mat-label>
+            <input matInput formControlName="phone" />
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Date de naissance</mat-label>
+            <input matInput type="date" formControlName="birth_date" />
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Taille (cm)</mat-label>
+            <input matInput type="number" formControlName="height_cm" />
+            <mat-hint>Utilisée pour le calcul de l'IMC</mat-hint>
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="full">
+            <mat-label>Objectif sportif</mat-label>
+            <input matInput formControlName="fitness_goal" placeholder="Ex. Prendre du muscle, courir un 10 km…" />
+          </mat-form-field>
+          <div class="full">
+            <button mat-flat-button type="submit" [disabled]="saving()">
+              {{ saving() ? 'Enregistrement…' : 'Enregistrer les modifications' }}
+            </button>
+          </div>
+        </form>
+      </article>
+
+      <div class="stack">
+        <article class="card">
+          <h2><mat-icon>lock</mat-icon> Changer mon mot de passe</h2>
+          <form [formGroup]="passwordForm" (ngSubmit)="changePassword()" class="stack">
+            <mat-form-field appearance="outline">
+              <mat-label>Mot de passe actuel</mat-label>
+              <input matInput type="password" formControlName="current_password" autocomplete="current-password" required />
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Nouveau mot de passe</mat-label>
+              <input matInput type="password" formControlName="new_password" autocomplete="new-password" required />
+              @if (passwordForm.controls.new_password.touched && passwordForm.controls.new_password.invalid) {
+                <mat-error>6 caractères minimum</mat-error>
+              }
+            </mat-form-field>
+            <button mat-flat-button type="submit" [disabled]="savingPassword()">
+              {{ savingPassword() ? 'Modification…' : 'Modifier le mot de passe' }}
+            </button>
+          </form>
+        </article>
+
+        <article class="card">
+          <h2><mat-icon>shield</mat-icon> Sécurité</h2>
+          <p class="muted small">
+            Votre mot de passe est stocké sous forme hachée (bcrypt) et n'est jamais conservé en clair.
+            Votre session expire automatiquement au bout de 24 heures.
+          </p>
+        </article>
+      </div>
+    </section>
+  }
+</div>

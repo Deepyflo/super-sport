@@ -1,0 +1,75 @@
+<div class="auth-shell">
+  <aside class="auth-aside">
+    <app-logo link="/" />
+    <div class="auth-aside__content">
+      <app-mascot [size]="170" />
+      <h1>Bon retour,<br />athlète !</h1>
+      <p>Retrouvez vos cours, vos programmes et votre progression Super SPORT.</p>
+    </div>
+    <p class="auth-aside__foot">Comptes de démonstration disponibles ci-contre.</p>
+  </aside>
+
+  <main class="auth-main">
+    <section class="auth-card card" aria-labelledby="login-title">
+      <h2 id="login-title">Connexion</h2>
+      <p class="muted">Accédez à votre espace personnel.</p>
+
+      <div class="demo-accounts" aria-label="Comptes de démonstration">
+        @for (account of demoAccounts; track account.username) {
+          <button type="button" class="demo-account" (click)="fillDemo(account.username)">
+            <mat-icon aria-hidden="true">{{ account.icon }}</mat-icon>
+            <span>{{ account.label }}</span>
+            <small class="muted">{{ account.username }} / {{ account.username }}</small>
+          </button>
+        }
+      </div>
+
+      @if (error()) {
+        <div class="notice notice--error" role="alert">{{ error() }}</div>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <mat-form-field appearance="outline">
+          <mat-label>Nom d'utilisateur</mat-label>
+          <mat-icon matPrefix>person</mat-icon>
+          <input matInput formControlName="username" autocomplete="username" required />
+          @if (form.controls.username.touched && form.controls.username.invalid) {
+            <mat-error>Nom d'utilisateur requis</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Mot de passe</mat-label>
+          <mat-icon matPrefix>lock</mat-icon>
+          <input
+            matInput
+            formControlName="password"
+            [type]="hidePassword() ? 'password' : 'text'"
+            autocomplete="current-password"
+            required
+          />
+          <button
+            mat-icon-button
+            matSuffix
+            type="button"
+            [attr.aria-label]="hidePassword() ? 'Afficher le mot de passe' : 'Masquer le mot de passe'"
+            (click)="hidePassword.set(!hidePassword())"
+          >
+            <mat-icon>{{ hidePassword() ? 'visibility' : 'visibility_off' }}</mat-icon>
+          </button>
+          @if (form.controls.password.touched && form.controls.password.invalid) {
+            <mat-error>Mot de passe requis</mat-error>
+          }
+        </mat-form-field>
+
+        <button mat-flat-button type="submit" class="submit-btn" [disabled]="loading()">
+          {{ loading() ? 'Connexion…' : 'Se connecter' }}
+        </button>
+      </form>
+
+      <p class="auth-switch">
+        Pas encore de compte ? <a routerLink="/register">Créer un compte</a>
+      </p>
+    </section>
+  </main>
+</div>

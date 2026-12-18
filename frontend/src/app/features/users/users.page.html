@@ -1,0 +1,121 @@
+<div class="page">
+  <header class="page-header">
+    <div>
+      <span class="badge badge--orange">Administration</span>
+      <h1>Gestion des utilisateurs</h1>
+      <p>Créez des comptes, attribuez les rôles ADMIN, COACH ou MEMBER et activez ou désactivez les accès.</p>
+    </div>
+    <button mat-flat-button type="button" (click)="showCreate.set(!showCreate())">
+      <mat-icon>{{ showCreate() ? 'close' : 'person_add' }}</mat-icon>
+      {{ showCreate() ? 'Annuler' : 'Ajouter un utilisateur' }}
+    </button>
+  </header>
+
+  @if (showCreate()) {
+    <section class="card card--accent create-card">
+      <h2><mat-icon>person_add</mat-icon> Nouvel utilisateur</h2>
+      <form [formGroup]="createForm" (ngSubmit)="createUser()" class="form-grid">
+        <mat-form-field appearance="outline">
+          <mat-label>Nom d'utilisateur</mat-label>
+          <input matInput formControlName="username" required />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Adresse e-mail</mat-label>
+          <input matInput type="email" formControlName="email" required />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Mot de passe</mat-label>
+          <input matInput type="password" formControlName="password" required />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Rôle</mat-label>
+          <mat-select formControlName="role">
+            @for (role of roles; track role) {
+              <mat-option [value]="role">{{ role }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Prénom</mat-label>
+          <input matInput formControlName="first_name" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Nom</mat-label>
+          <input matInput formControlName="last_name" />
+        </mat-form-field>
+        <div class="full">
+          <button mat-flat-button type="submit" [disabled]="saving()">
+            {{ saving() ? 'Création…' : 'Créer le compte' }}
+          </button>
+        </div>
+      </form>
+    </section>
+  }
+
+  <section class="card card--flat filters">
+    <mat-form-field appearance="outline">
+      <mat-label>Rechercher</mat-label>
+      <mat-icon matPrefix>search</mat-icon>
+      <input matInput [value]="search()" (input)="search.set($any($event.target).value)" (keyup.enter)="load()" placeholder="Nom, e-mail…" />
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Rôle</mat-label>
+      <mat-select [value]="roleFilter()" (selectionChange)="roleFilter.set($event.value); load()">
+        <mat-option value="">Tous les rôles</mat-option>
+        @for (role of roles; track role) {
+          <mat-option [value]="role">{{ role }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    <button mat-stroked-button type="button" (click)="load()">Filtrer</button>
+  </section>
+
+  <app-state [loading]="loading()" [error]="error()" [empty]="users().length === 0" emptyIcon="group_off" emptyText="Aucun utilisateur trouvé." (retry)="load()">
+    <section class="card table-card">
+      <div class="table-wrap">
+        <table class="ss-table">
+          <thead>
+            <tr>
+              <th>Utilisateur</th>
+              <th>E-mail</th>
+              <th>Rôle</th>
+              <th>XP</th>
+              <th>Actif</th>
+              <th>Inscrit le</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (user of users(); track user.id) {
+              <tr [class.row-inactive]="!user.is_active">
+                <td>
+                  <strong>{{ user.first_name }} {{ user.last_name }}</strong>
+                  <div class="muted small">
+                    &#64;{{ user.username }}
+                    @if (isSelf(user)) { <span class="badge badge--orange">Vous</span> }
+                  </div>
+                </td>
+                <td class="small">{{ user.email }}</td>
+                <td>
+                  <mat-form-field appearance="outline" subscriptSizing="dynamic" class="role-select">
+                    <mat-select [value]="user.role" (selectionChange)="changeRole(user, $event.value)" [disabled]="isSelf(user)">
+                      @for (role of roles; track role) {
+                        <mat-option [value]="role">{{ role }}</mat-option>
+                      }
+                    </mat-select>
+                  </mat-form-field>
+                </td>
+                <td><strong>{{ user.xp }}</strong></td>
+                <td>
+                  <mat-slide-toggle [checked]="user.is_active" [disabled]="isSelf(user)" (change)="toggleActive(user, $event.checked)" [attr.aria-label]="'Activer ou désactiver ' + user.username">
+                    {{ user.is_active ? 'Actif' : 'Désactivé' }}
+                  </mat-slide-toggle>
+                </td>
+                <td class="small muted">{{ formatDate(user.created_at) }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </app-state>
+</div>

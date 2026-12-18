@@ -1,0 +1,149 @@
+<div class="page">
+  <header class="page-header">
+    <div>
+      <span class="badge badge--orange">Défis sportifs</span>
+      <h1>Le défi du jour avec Super Fox</h1>
+      <p>Relevez un défi quotidien, validez vos objectifs et gagnez XP, badges et places au classement.</p>
+    </div>
+    <div class="xp-pill"><mat-icon>bolt</mat-icon> {{ auth.user()?.xp ?? 0 }} XP</div>
+  </header>
+
+  <app-state [loading]="loading()" [error]="error()" (retry)="load()">
+    <section class="challenge-layout">
+      @if (today(); as challenge) {
+        <article class="card card--dark challenge-hero">
+          <div class="challenge-hero__mascot">
+            <app-mascot [size]="170" />
+          </div>
+          <div class="challenge-hero__body">
+            <div class="row">
+              <span class="badge badge--dark">Défi du {{ formatDate(challenge.challenge_date) }}</span>
+              <span class="badge" [ngClass]="difficultyClasses[challenge.difficulty]">
+                {{ difficultyLabels[challenge.difficulty] }}
+              </span>
+              <span class="badge badge--yellow"><mat-icon>bolt</mat-icon> +{{ challenge.xp_reward }} XP</span>
+            </div>
+            <h2>{{ challenge.title }}</h2>
+            <p>{{ challenge.description }}</p>
+            <p class="muted small"><strong>Exercice :</strong> {{ challenge.exercise_description }}</p>
+            <div class="target">
+              <span class="muted small">Objectif</span>
+              <strong>{{ challenge.target_value }} {{ challenge.unit }}</strong>
+              @if (challenge.badge) {
+                <span class="badge badge--yellow"><mat-icon>military_tech</mat-icon> Badge : {{ challenge.badge }}</span>
+              }
+            </div>
+
+            @if (challenge.participation_status) {
+              <div class="progress-wrap">
+                <div class="row row--between small">
+                  <span>{{ challenge.progress_value }} / {{ challenge.target_value }} {{ challenge.unit }}</span>
+                  <strong>{{ percent() }} %</strong>
+                </div>
+                <div class="progress" role="progressbar" [attr.aria-valuenow]="percent()" aria-valuemin="0" aria-valuemax="100">
+                  <span [style.width.%]="percent()"></span>
+                </div>
+              </div>
+
+              @if (challenge.participation_status === 'IN_PROGRESS') {
+                <div class="progress-form">
+                  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                    <mat-label>Votre progression ({{ challenge.unit }})</mat-label>
+                    <input
+                      matInput
+                      type="number"
+                      min="0"
+                      [ngModel]="progressInput()"
+                      (ngModelChange)="progressInput.set($event)"
+                      [max]="challenge.target_value"
+                    />
+                  </mat-form-field>
+                  <button mat-flat-button type="button" [disabled]="busy()" (click)="submitProgress()">
+                    {{ busy() ? 'Validation…' : 'Valider ma progression' }}
+                  </button>
+                </div>
+                <p class="muted small">La récompense est attribuée uniquement lorsque l'objectif est atteint.</p>
+              } @else {
+                <div class="notice notice--success">
+                  Défi validé ! Récompense créditée : +{{ challenge.xp_reward }} XP et badge « {{ challenge.badge }} ».
+                </div>
+              }
+            } @else {
+              <p class="mascot-hint"><em>« {{ challenge.mascot_hint }} »</em> — Super Fox</p>
+              <button mat-flat-button type="button" [disabled]="busy()" (click)="join()">
+                {{ busy() ? 'Inscription…' : 'Rejoindre le défi' }}
+              </button>
+            }
+          </div>
+        </article>
+      } @else {
+        <article class="card">
+          <p class="muted">Aucun défi disponible aujourd'hui.</p>
+        </article>
+      }
+
+      <aside class="card leaderboard">
+        <h2><mat-icon>leaderboard</mat-icon> Classement des membres</h2>
+        @if (leaderboard().length === 0) {
+          <p class="muted">Classement indisponible.</p>
+        } @else {
+          <ol class="leaderboard__list">
+            @for (entry of leaderboard(); track entry.username) {
+              <li [class.leaderboard__me]="entry.username === auth.user()?.username">
+                <span class="rank" [class.rank--top]="entry.rank <= 3">{{ entry.rank }}</span>
+                <span class="entry">
+                  <strong>{{ entry.full_name }}</strong>
+                  <span class="muted small">Niveau {{ entry.level }} · {{ entry.badges }} badge(s)</span>
+                </span>
+                <span class="xp">{{ entry.xp }} XP</span>
+              </li>
+            }
+          </ol>
+        }
+      </aside>
+    </section>
+
+    <section class="section">
+      <article class="card">
+        <h2><mat-icon>history</mat-icon> Historique de mes défis</h2>
+        @if (history().length === 0) {
+          <p class="muted">Vous n'avez pas encore participé à un défi. Lancez-vous !</p>
+        } @else {
+          <div class="table-wrap">
+            <table class="ss-table">
+              <thead>
+                <tr><th>Défi</th><th>Date</th><th>Progression</th><th>Statut</th><th>Récompense</th></tr>
+              </thead>
+              <tbody>
+                @for (item of history(); track item.id) {
+                  <tr>
+                    <td>
+                      <strong>{{ item.challenge.title }}</strong>
+                      @if (item.challenge.badge) {
+                        <span class="badge badge--yellow">{{ item.challenge.badge }}</span>
+                      }
+                    </td>
+                    <td class="small">{{ formatDate(item.challenge.challenge_date) }}</td>
+                    <td>{{ item.progress_value }} / {{ item.challenge.target_value }} {{ item.challenge.unit }}</td>
+                    <td>
+                      <span class="badge" [class.badge--green]="item.status === 'COMPLETED'" [class.badge--orange]="item.status === 'IN_PROGRESS'">
+                        {{ item.status === 'COMPLETED' ? 'Validé' : 'En cours' }}
+                      </span>
+                    </td>
+                    <td>
+                      @if (item.xp_awarded > 0) {
+                        <strong>+{{ item.xp_awarded }} XP</strong>
+                      } @else {
+                        <span class="muted small">—</span>
+                      }
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </article>
+    </section>
+  </app-state>
+</div>

@@ -1,0 +1,44 @@
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.stat { display: flex; align-items: center; gap: 12px; }
+.stat strong { display: block; font-size: 1.2rem; }
+
+.disclaimer { margin: 16px 0 0; }
+
+.health-main { margin-top: 20px; align-items: start; }
+
+.card h2 { display: flex; align-items: center; gap: 8px; font-size: 1.12rem; margin-bottom: 12px; }
+.card h2 mat-icon { color: var(--ss-orange); }
+
+.chart { width: 100%; height: auto; display: block; margin-top: 8px; }
+
+.goal-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.goal-form mat-form-field:first-child { grid-column: 1 / -1; }
+.goal-submit { grid-column: 1 / -1; }
+
+.goals { margin-top: 8px; }
+.goal {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--ss-border);
+  border-radius: 12px;
+}
+.goal button { align-self: flex-start; }
+
+@media (max-width: 1024px) {
+  .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .stats-grid { grid-template-columns: 1fr; }
+  .goal-form { grid-template-columns: 1fr; }
+}
