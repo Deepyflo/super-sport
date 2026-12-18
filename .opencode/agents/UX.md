@@ -65,17 +65,17 @@ Le résultat doit être original et homogène sur l'ensemble de la plateforme.
 
 | Couleur | Code | Utilisation |
 |---|---|---|
-| Orange | #FF6B00 | Couleur principale, CTA |
-| Orange foncé | #E85D00 | Hover et interactions |
-| Noir | #171717 | Titres et navigation |
-| Blanc | #FFFFFF | Fonds et surfaces |
-| Gris clair | #F5F5F5 | Fonds secondaires |
-| Gris moyen | #777777 | Textes secondaires |
-| Rouge | #E53935 | Erreurs et alertes |
+Rouge vif	#D90429	Couleur principale, CTA, badges et accents forts
+Rouge foncé	#A60321	Hover, états actifs, pressions et dégradés sombres
+Blanc pur	#FFFFFF	Fonds principaux, cartes et surfaces
+Blanc cassé / Rose pâle	#FFF5F6	Fonds secondaires légers, mises en avant subtiles
+Gris très foncé	#141414	Titres, navigation et contrastes forts (plus net qu’un rouge sur blanc)
+Gris moyen	#595959	Textes secondaires et descriptions (contraste AA confortable)
+Bordeaux / Alerte	#8E0000	Erreurs et alertes (distinct du rouge principal)
 
-L'orange doit être la couleur dominante de l'identité Super SPORT.
+Le rouge doit être la couleur dominante de l'identité Super SPORT.
 
-Le noir et le blanc structurent l'interface.
+Le rouge et le blanc structurent l'interface.
 
 Le rouge est réservé aux états d'erreur, alertes et situations nécessitant une attention particulière.
 
@@ -90,8 +90,10 @@ Le rouge est réservé aux états d'erreur, alertes et situations nécessitant u
 ## 4. Logo
 
 Créer un logo simple et identifiable.
+sportif/sportive dessinée vectorielle qui tient un halter stylisé.
 
-Nom : SUPER SPORT.
+
+Nom : SUPER SPORT. (mot super en blanc et SPORT en rouge)
 
 Direction :
 - Typographie sportive et moderne.
@@ -199,6 +201,11 @@ Prévoir :
 - Progress bar.
 - Skeleton loader.
 - Empty state.
+
+
+# images 
+- un peu de biais pour mettre du dynamisme tres léger (pas sur toutes les images unique les images
+principales en haut comme la salle de sport, le yoga (en-dessous des en-têtes)).
 
 ## 6. Iconographie
 
