@@ -1,8 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" role="img" aria-label="Salle Super SPORT Paris République">
-  <defs><linearGradient id="p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#141414"/><stop offset="1" stop-color="#2E2E2E"/></linearGradient></defs>
-  <rect width="400" height="220" fill="url(#p)"/>
-  <circle cx="322" cy="52" r="28" fill="#FFF5F6" opacity=".9"/>
-  <path d="M180 170L214 40l8 130ZM205 170l24-96 12 96ZM150 178h110v10H150Z" fill="#D90429"/>
-  <path d="M0 178h400v42H0Z" fill="#262626"/>
-  <g fill="#fff" opacity=".85"><text x="20" y="40" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800">SUPER SPORT</text><text x="20" y="62" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#FFF5F6">PARIS RÉPUBLIQUE</text></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" role="img" aria-label="Salle Super SPORT Paris République, avec la silhouette de la tour Eiffel">
+  <defs>
+    <linearGradient id="paris-sky" x2="0" y2="1"><stop stop-color="#b8d0d5"/><stop offset=".68" stop-color="#f0d7c6"/><stop offset="1" stop-color="#e4bca7"/></linearGradient>
+    <linearGradient id="paris-stone" x2="0" y2="1"><stop stop-color="#d8b8a4"/><stop offset="1" stop-color="#a88273"/></linearGradient>
+  </defs>
+  <rect width="400" height="220" fill="url(#paris-sky)"/>
+  <circle cx="337" cy="47" r="20" fill="#f7e1be" opacity=".8"/>
+  <path d="M0 139h45v-30h42v16h42V94h49v45h39V112h37v27h42V99h44v40h60v81H0z" fill="#887b75" opacity=".45"/>
+  <path d="M0 148h47v-24h42v24h15v-41h60v41h22v-31h44v31h18v-23h47v23h16v-45h53v45h36v72H0z" fill="url(#paris-stone)"/>
+  <path d="M0 155h400v8H0zM12 133h25v18H12zm43 0h24v18H55zm67-16h22v18h-22zm29 0h23v18h-23zm58 17h17v18h-17zm47-3h24v19h-24zm63 3h20v18h-20zm52-10h21v27h-21z" fill="#e7d2c2"/>
+  <path d="M0 173h400v47H0z" fill="#6b6867"/>
+  <path d="M0 177c86-8 177-7 263 0s101 7 137 0" fill="none" stroke="#958d88" stroke-width="2"/>
+  <g fill="#4d4b4b">
+    <path d="M242 163l19-61-8-4 9-27 4-24 4 24 9 27-8 4 20 61h-12l-13-41-13 41z"/>
+    <path d="M255 118h31v4h-31zm-7 23h46v4h-46zm-9 22h63v4h-63z"/>
+  </g>
+  <g stroke="#4d4b4b" stroke-width="2" fill="none">
+    <path d="M254 162l27-64m-21 0 24 64m-29-44h33m-42 23h50m-49 23h51"/>
+    <path d="M263 70h11m-14 17h17m-23 27 31 25m-35-1 35-27"/>
+  </g>
+  <path d="M17 76h151" stroke="#fff" stroke-width="1" opacity=".5"/>
+  <text x="20" y="38" fill="#fff" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="2">SUPER SPORT</text>
+  <text x="20" y="58" fill="#344346" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">PARIS · RÉPUBLIQUE</text>
 </svg>

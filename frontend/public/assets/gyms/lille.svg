@@ -1,9 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" role="img" aria-label="Salle Super SPORT Lille Grand Place">
-  <defs><linearGradient id="li" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b0764"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs>
-  <rect width="400" height="220" fill="url(#li)"/>
-  <circle cx="68" cy="54" r="24" fill="#FFF5F6" opacity=".85"/>
-  <g fill="#141414" opacity=".85"><rect x="140" y="86" width="120" height="96" rx="10"/><path d="M140 92c0-30 26-46 60-46s60 16 60 46Z"/><rect x="184" y="32" width="32" height="26" rx="6"/></g>
-  <g fill="#FFF5F6"><rect x="158" y="112" width="22" height="30" rx="4"/><rect x="189" y="112" width="22" height="30" rx="4"/><rect x="220" y="112" width="22" height="30" rx="4"/></g>
-  <path d="M0 182h400v38H0Z" fill="#141414"/>
-  <g fill="#fff"><text x="20" y="42" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800">SUPER SPORT</text><text x="20" y="64" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#e9d5ff">LILLE GRAND PLACE</text></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" role="img" aria-label="Salle Super SPORT Lille Grand-Place, façades flamandes à pignons">
+  <defs>
+    <linearGradient id="lille-sky" x2="0" y2="1"><stop stop-color="#c1d7dc"/><stop offset=".72" stop-color="#ead1b9"/><stop offset="1" stop-color="#d5b59e"/></linearGradient>
+    <linearGradient id="lille-front" x2="0" y2="1"><stop stop-color="#bd8060"/><stop offset="1" stop-color="#875943"/></linearGradient>
+  </defs>
+  <rect width="400" height="220" fill="url(#lille-sky)"/>
+  <circle cx="332" cy="44" r="18" fill="#f5dfb8" opacity=".78"/>
+  <path d="M0 161h29v-42h37V88l25 16 24-19 28 20v56h20v-54l30-31 31 31v54h23v-44l38-29 39 30v43h35v59H0z" fill="#997d6c" opacity=".55"/>
+  <path d="M0 153h22V98l47 20 39-30 41 28v37h20V92l43-40 43 40v61h16V97l40-30 40 31v55h49v67H0z" fill="url(#lille-front)"/>
+  <path d="M22 98l23-8 24 8-24 10zM108 87l20-13 21 13-21 13zM177 92l43-40 43 40-43 15zM295 97l22-18 20 18-21 12z" fill="#e6c6a9"/>
+  <path d="M23 104h45v6H23zm86-9h42v6h-42zm70 2h86v6h-86zm116 5h40v6h-40z" fill="#72513f"/>
+  <path d="M0 158h400v7H0z" fill="#634d43"/>
+  <g fill="#e4c8ae" stroke="#765442" stroke-width="2">
+    <path d="M33 118h17v27H33zM57 118h17v27H57zM117 111h17v27h-17zM137 111h17v27h-17z"/>
+    <path d="M187 108h19v31h-19zM213 108h19v31h-19zM239 108h16v31h-16z"/>
+    <path d="M303 116h17v29h-17zM326 116h17v29h-17zM350 116h17v29h-17z"/>
+  </g>
+  <g fill="#566873">
+    <path d="M37 121h9v12h-9zm24 0h9v12h-9zm60-7h9v13h-9zm20 0h9v13h-9z"/>
+    <path d="M192 112h9v14h-9zm26 0h9v14h-9zm25 0h7v14h-7z"/>
+    <path d="M307 120h9v13h-9zm23 0h9v13h-9zm24 0h9v13h-9z"/>
+  </g>
+  <path d="M0 166h400v54H0z" fill="#655b55"/>
+  <path d="M0 174h400" stroke="#a18a78" stroke-width="2"/>
+  <text x="20" y="31" fill="#fff" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="2">SUPER SPORT</text>
+  <text x="20" y="50" fill="#51443d" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1">LILLE · GRAND-PLACE</text>
 </svg>

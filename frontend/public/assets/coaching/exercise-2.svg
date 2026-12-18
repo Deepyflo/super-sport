@@ -1,12 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" role="img" aria-label="Illustration exercice cardio">
-  <defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eff6ff"/><stop offset="1" stop-color="#bfdbfe"/></linearGradient></defs>
-  <rect width="400" height="260" rx="20" fill="url(#g2)"/>
-  <path d="M0 214c60-22 120-22 180 0s130 22 220-8v54H0Z" fill="#93c5fd" opacity=".5"/>
-  <circle cx="72" cy="60" r="26" fill="#FFF5F6" opacity=".7"/>
-  <g fill="#1d4ed8"><circle cx="260" cy="84" r="20"/><path d="M248 104l22-6 20 34-16 8-8-18-6 34-22-4 10-48Z"/></g>
-  <path d="M196 150l46-22 12 20-52 22Z" fill="#D90429"/>
-  <g stroke="#D90429" stroke-width="7" stroke-linecap="round" fill="none">
-    <path d="M96 160l26-34 26 34"/><path d="M84 128l16-14 16 14"/><path d="M318 152l22-28 22 28"/>
-  </g>
-  <rect x="120" y="200" width="160" height="10" rx="5" fill="#141414" opacity=".15"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" role="img" aria-label="Coureuse en mouvement sur une piste">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#e7f1f3"/><stop offset="1" stop-color="#f8eee4"/></linearGradient>
+    <linearGradient id="track" x2="0" y2="1"><stop stop-color="#d78671"/><stop offset="1" stop-color="#b55f55"/></linearGradient>
+  </defs>
+  <rect width="400" height="260" rx="20" fill="url(#sky)"/>
+  <circle cx="318" cy="58" r="27" fill="#f3c58d" opacity=".8"/>
+  <path d="M0 151c65-18 126-17 183 0 71 20 145 14 217-5v31H0z" fill="#a8b7a9"/>
+  <path d="M0 175c80-13 147-10 207 5s125 15 193-1v81H0z" fill="url(#track)"/>
+  <path d="M0 197c87-12 156-7 214 8m-214 18c99-9 169-2 230 13" fill="none" stroke="#f7e6d6" stroke-width="3" opacity=".8"/>
+  <path d="M44 145v-30h10v30m18 0v-44h10v44m12 0v-24h10v24" fill="#7e8f83" opacity=".65"/>
+  <ellipse cx="225" cy="213" rx="83" ry="12" fill="#583d39" opacity=".2"/>
+  <path d="M186 126c8-7 19-9 28-5 11 5 17 17 13 29l-11 34-28-9 8-29-21-9z" fill="#d8795b"/>
+  <path d="M186 131c8-8 21-9 31-2l-5 13-27 4-11-8z" fill="#263e50"/>
+  <path d="M206 180l24 5 25 24-9 8-31-16-23-8z" fill="#24394a"/>
+  <path d="M195 181l17 11-22 23-33 10-4-10 25-18z" fill="#d8795b"/>
+  <path d="M243 207l20 7 28 1 1 9-36 5-27-17z" fill="#e1a17f"/>
+  <path d="M158 218l-12 5-8 8 20 1 19-8-3-7z" fill="#27333d"/>
+  <path d="M211 139l19 15 19-1 3 9-25 5-23-17z" fill="#d8795b"/>
+  <path d="M216 136l16 16 15-2 3 6-20 8-23-17z" fill="#f0b391"/>
+  <path d="M190 145l-20 10-11 18 7 5 18-14 16-9z" fill="#d8795b"/>
+  <path d="M159 173l-4 7 9 2 7-5-3-6z" fill="#f0b391"/>
+  <path d="M184 126c-7-6-9-15-5-22 4-8 14-11 22-7s11 13 7 21c-3 7-11 10-18 8z" fill="#d8795b"/>
+  <path d="M179 105c2-9 10-14 19-12 6 1 10 5 12 11l-8 2-7-4-4 7-10 2z" fill="#303238"/>
+  <path d="M187 116c3 2 6 2 9 1" stroke="#8e4d44" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M112 98h20m-10-10v20m164 54h24m-12-12v24" stroke="#fff" stroke-width="3" opacity=".55"/>
 </svg>

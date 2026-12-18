@@ -1,9 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" role="img" aria-label="Salle Super SPORT Marseille Vieux-Port">
-  <defs><linearGradient id="ma" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c4a6e"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs>
-  <rect width="400" height="220" fill="url(#ma)"/>
-  <circle cx="330" cy="50" r="30" fill="#FFF5F6"/>
-  <path d="M0 150c50-16 100-16 150 0s100 16 150 0 70-12 100-6v76H0Z" fill="#075985" opacity=".75"/>
-  <path d="M150 168h110l-18 22h-74ZM204 92v76" fill="#FFFFFF"/>
-  <path d="M214 100l46 58h-46Z" fill="#D90429"/>
-  <g fill="#fff"><text x="20" y="42" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800">SUPER SPORT</text><text x="20" y="64" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#bae6fd">MARSEILLE VIEUX-PORT</text></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" role="img" aria-label="Salle Super SPORT Marseille Vieux-Port, avec Notre-Dame de la Garde et les bateaux du port">
+  <defs>
+    <linearGradient id="marseille-sky" x2="0" y2="1"><stop stop-color="#9fc9d3"/><stop offset=".66" stop-color="#e8d1b3"/><stop offset="1" stop-color="#d9b392"/></linearGradient>
+    <linearGradient id="marseille-sea" x2="0" y2="1"><stop stop-color="#568b98"/><stop offset="1" stop-color="#326977"/></linearGradient>
+  </defs>
+  <rect width="400" height="220" fill="url(#marseille-sky)"/>
+  <circle cx="326" cy="43" r="21" fill="#f6dfb4" opacity=".85"/>
+  <path d="M0 137c44-28 79-32 113-23 31 8 57 3 82-13 35-22 66-29 101-15 33 14 67 11 104-2v58H0z" fill="#788c85" opacity=".75"/>
+  <path d="M0 147h57v-20h40v20h27v-35h36v35h40v-19h34v19h34v-32h37v32h28v-22h37v22h30v73H0z" fill="#c6a587"/>
+  <path d="M0 155h400v65H0z" fill="url(#marseille-sea)"/>
+  <path d="M0 163c80-9 144 7 219 0s126-9 181-2" fill="none" stroke="#a7c7c7" stroke-width="2" opacity=".65"/>
+  <path d="M61 132l28-55 28 55z" fill="#b6a48c"/>
+  <path d="M70 108h38L89 76z" fill="#e9dcc7"/><path d="M73 108h32v6H73z" fill="#746d60"/>
+  <path d="M79 114h20v18H79z" fill="#d7c7ad"/>
+  <path d="M84 132v-10a5 5 0 0 1 10 0v10" fill="#6c665e"/>
+  <path d="M87 73v-17m0 0-5 8h10z" fill="#dbc59f"/>
+  <circle cx="87" cy="58" r="4" fill="#b79454"/>
+  <path d="M218 165v-44h4v44" fill="#5b534b"/>
+  <path d="M220 122l32 38h-32z" fill="#f3e7d7"/>
+  <path d="M216 136l-25 24h25z" fill="#d8b69b"/>
+  <path d="M188 161h69l-10 8h-49z" fill="#4d4a47"/>
+  <path d="M272 169v-31h3v31m-1-30 20 26h-20z" fill="#e9dfcf"/>
+  <path d="M267 169h36l-7 6h-23z" fill="#4f504d"/>
+  <path d="M0 176h400" stroke="#9abbbd" stroke-width="2" opacity=".5"/>
+  <text x="20" y="30" fill="#fff" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="2">SUPER SPORT</text>
+  <text x="20" y="49" fill="#34494e" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1">MARSEILLE · VIEUX-PORT</text>
 </svg>
