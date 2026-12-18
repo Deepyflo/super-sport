@@ -580,6 +580,7 @@ Choisir et documenter un outil E2E compatible avec le projet existant.
 ## 9. Méthode d'analyse et de résolution des problèmes
 
 Tu agis comme un développeur senior spécialisé en Angular, Python, FastAPI et SQLAlchemy.
+Tu limite ton utilisation de tokens
 
 Pour analyser un problème :
 
