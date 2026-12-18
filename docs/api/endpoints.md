@@ -74,8 +74,9 @@ Sauf mention contraire, les endpoints authentifiés attendent `Authorization: Be
 
 | Méthode | Chemin | Accès | Description |
 | --- | --- | --- | --- |
-| GET | `/gyms` | Public | Les 4 salles (coordonnées, équipements, horaires) |
+| GET | `/gyms` | Public | Liste des salles (coordonnées, équipements, horaires) |
 | GET | `/gyms/{slug}` | Public | Fiche détaillée : salle, coachs associés, cours à venir |
+| POST | `/gyms` | ADMIN | Création d'une salle (nom, adresse, coordonnées, horaires, équipements, capacité, image, téléphone) → salle (201) |
 
 ## Défis
 

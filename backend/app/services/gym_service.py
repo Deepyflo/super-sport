@@ -1,9 +1,13 @@
+import re
+import unicodedata
+
 from sqlalchemy.orm import Session
 
 from app.core.exceptions import NotFoundError
 from app.models.gym import Gym
 from app.repositories.gym_repository import GymRepository
 from app.repositories.live_class_repository import LiveClassRepository
+from app.schemas.gym import GymCreate
 
 
 class GymService:
@@ -16,6 +20,22 @@ class GymService:
 
     def list_gyms(self) -> list[Gym]:
         return self.gyms.list()
+
+    def create_gym(self, payload: GymCreate) -> Gym:
+        normalized_name = unicodedata.normalize("NFKD", payload.name)
+        ascii_name = normalized_name.encode("ascii", "ignore").decode("ascii").lower()
+        base_slug = re.sub(r"[^a-z0-9]+", "-", ascii_name).strip("-") or "salle"
+        slug = base_slug
+        suffix = 2
+        while self.gyms.get_by_slug(slug):
+            slug = f"{base_slug}-{suffix}"
+            suffix += 1
+
+        gym = Gym(slug=slug, **payload.model_dump())
+        self.gyms.add(gym)
+        self.db.commit()
+        self.gyms.refresh(gym)
+        return gym
 
     def get_gym(self, slug_or_id: str) -> dict:
         gym = None

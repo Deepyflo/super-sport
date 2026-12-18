@@ -1,3 +1,9 @@
+.create-card { margin-bottom: 20px; }
+.create-card h2 { display: flex; align-items: center; gap: 8px; font-size: 1.15rem; }
+.create-card h2 mat-icon { color: var(--ss-red); }
+.create-card form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+.create-card .full { grid-column: 1 / -1; }
+
 .gyms-layout {
   display: grid;
   grid-template-columns: 1.25fr 0.75fr;
@@ -46,4 +52,9 @@
 @media (max-width: 1000px) {
   .gyms-layout { grid-template-columns: 1fr; }
   .map { height: 340px; }
+}
+
+@media (max-width: 620px) {
+  .create-card form { grid-template-columns: 1fr; }
+  .create-card .full { grid-column: auto; }
 }
