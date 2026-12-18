@@ -1,4 +1,13 @@
-import { AfterViewInit, Component, ElementRef, OnInit, ViewChild, inject, signal } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  Injector,
+  OnInit,
+  ViewChild,
+  afterNextRender,
+  inject,
+  signal,
+} from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -15,9 +24,10 @@ import { GymService } from './gym.service';
   templateUrl: './gym-detail.page.html',
   styleUrl: './gym-detail.page.css',
 })
-export class GymDetailPage implements OnInit, AfterViewInit {
+export class GymDetailPage implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly service = inject(GymService);
+  private readonly injector = inject(Injector);
 
   @ViewChild('miniMap') private mapElement?: ElementRef<HTMLDivElement>;
 
@@ -44,10 +54,6 @@ export class GymDetailPage implements OnInit, AfterViewInit {
     this.load(slug);
   }
 
-  ngAfterViewInit(): void {
-    this.initMap();
-  }
-
   load(slug: string): void {
     this.loading.set(true);
     this.error.set(null);
@@ -55,7 +61,8 @@ export class GymDetailPage implements OnInit, AfterViewInit {
       next: (detail) => {
         this.detail.set(detail);
         this.loading.set(false);
-        this.initMap();
+        // Attendre le rendu du bloc @if (detail()) avant d'initialiser Leaflet.
+        afterNextRender(() => this.initMap(), { injector: this.injector });
       },
       error: (err) => {
         this.error.set(extractErrorMessage(err, 'Salle introuvable'));
@@ -66,11 +73,12 @@ export class GymDetailPage implements OnInit, AfterViewInit {
 
   private initMap(): void {
     const detail = this.detail();
-    if (!this.mapElement || this.map || !detail) {
+    const element = this.mapElement?.nativeElement;
+    if (!element || this.map || !detail) {
       return;
     }
     const gym = detail.gym;
-    this.map = L.map(this.mapElement.nativeElement, {
+    this.map = L.map(element, {
       center: [gym.latitude, gym.longitude],
       zoom: 14,
       scrollWheelZoom: false,
@@ -86,6 +94,7 @@ export class GymDetailPage implements OnInit, AfterViewInit {
       iconAnchor: [20, 46],
     });
     L.marker([gym.latitude, gym.longitude], { icon, title: gym.name }).addTo(this.map);
+    this.map.invalidateSize();
   }
 
   hours(): { day: string; hours: string }[] {

@@ -1,0 +1,79 @@
+.player {
+  margin-bottom: 20px;
+  border-top: 4px solid var(--ss-red);
+}
+.player--active { box-shadow: 0 14px 36px rgba(217, 4, 41, 0.16); }
+
+.player__intro { flex: 1 1 280px; }
+.player h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+  font-size: 1.1rem;
+}
+.player h2 mat-icon { color: var(--ss-red); }
+.player__intro p { margin: 0; }
+
+.player__top { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+.player__top .progress { width: 100%; }
+
+.player__stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  text-align: center;
+}
+.player__stage h3 { margin: 0; font-family: var(--ss-font-display); font-size: 1.8rem; letter-spacing: 0.02em; }
+.player__stage p { margin: 0; max-width: 560px; }
+
+.timer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 190px;
+  height: 190px;
+  margin: 8px 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #141414, #A60321);
+  color: #FFFFFF;
+  box-shadow: inset 0 0 0 8px rgba(255, 255, 255, 0.12);
+}
+.timer strong { font-family: var(--ss-font-display); font-size: 3rem; line-height: 1; letter-spacing: 0.04em; }
+.timer--reps strong { font-size: 2.2rem; max-width: 150px; }
+.timer__hint { margin-top: 6px; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: #FFD9DF; }
+.player__stage--rest .timer { background: linear-gradient(135deg, #166534, #22c55e); }
+.player__stage--rest .timer__hint { color: #dcfce7; }
+
+.player__next { color: var(--ss-gray); }
+
+.player__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.player__done {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 0 4px;
+  text-align: center;
+}
+.player__done h2 { font-family: var(--ss-font-display); font-size: 1.9rem; }
+.player__done-icon { font-size: 56px; width: 56px; height: 56px; color: var(--ss-red); }
+.player__done p { margin: 0; }
+
+@media (max-width: 600px) {
+  .player__top { justify-content: center; }
+  .player__top .spacer { display: none; }
+  .timer { width: 160px; height: 160px; }
+  .player__controls button { flex: 1 1 auto; }
+}

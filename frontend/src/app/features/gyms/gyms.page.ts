@@ -1,4 +1,13 @@
-import { AfterViewInit, Component, ElementRef, OnInit, ViewChild, inject, signal } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  Injector,
+  OnInit,
+  ViewChild,
+  afterNextRender,
+  inject,
+  signal,
+} from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
@@ -15,8 +24,9 @@ import { GymService } from './gym.service';
   templateUrl: './gyms.page.html',
   styleUrl: './gyms.page.css',
 })
-export class GymsPage implements OnInit, AfterViewInit {
+export class GymsPage implements OnInit {
   private readonly service = inject(GymService);
+  private readonly injector = inject(Injector);
 
   @ViewChild('map') private mapElement?: ElementRef<HTMLDivElement>;
 
@@ -29,14 +39,18 @@ export class GymsPage implements OnInit, AfterViewInit {
   private markers = new Map<number, L.Marker>();
 
   ngOnInit(): void {
+    this.loading.set(true);
+    this.error.set(null);
     this.service.list().subscribe({
       next: (gyms) => {
         this.gyms.set(gyms);
-        this.loading.set(false);
-        this.renderMarkers();
         if (gyms.length && !this.selected()) {
           this.selected.set(gyms[0]);
         }
+        this.loading.set(false);
+        // La carte est projetée par <app-state> seulement une fois le chargement terminé :
+        // on attend le rendu effectif du conteneur avant d'initialiser Leaflet.
+        afterNextRender(() => this.initMap(), { injector: this.injector });
       },
       error: (err) => {
         this.error.set(extractErrorMessage(err, 'Impossible de charger les salles'));
@@ -45,20 +59,24 @@ export class GymsPage implements OnInit, AfterViewInit {
     });
   }
 
-  ngAfterViewInit(): void {
-    if (!this.mapElement) {
+  private initMap(): void {
+    const element = this.mapElement?.nativeElement;
+    if (!element) {
       return;
     }
-    this.map = L.map(this.mapElement.nativeElement, {
-      center: [46.6, 2.5],
-      zoom: 5,
-      scrollWheelZoom: false,
-      attributionControl: true,
-    });
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '&copy; contributeurs OpenStreetMap',
-    }).addTo(this.map);
+    if (!this.map) {
+      this.map = L.map(element, {
+        center: [46.6, 2.5],
+        zoom: 5,
+        scrollWheelZoom: false,
+        attributionControl: true,
+      });
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; contributeurs OpenStreetMap',
+      }).addTo(this.map);
+    }
+    this.map.invalidateSize();
     this.renderMarkers();
   }
 

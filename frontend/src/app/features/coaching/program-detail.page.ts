@@ -14,10 +14,11 @@ import {
   SESSION_LABELS,
 } from './coaching.labels';
 import { CoachingService } from './coaching.service';
+import { WorkoutPlayerComponent } from './workout-player.component';
 
 @Component({
   selector: 'app-program-detail-page',
-  imports: [NgClass, MatButtonModule, MatIconModule, RouterLink, StateBlockComponent],
+  imports: [NgClass, MatButtonModule, MatIconModule, RouterLink, StateBlockComponent, WorkoutPlayerComponent],
   templateUrl: './program-detail.page.html',
   styleUrl: './program-detail.page.css',
 })

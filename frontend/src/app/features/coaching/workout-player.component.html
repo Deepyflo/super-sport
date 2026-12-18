@@ -1,0 +1,123 @@
+<section class="card player" [class.player--active]="phase() !== 'idle'" aria-label="Mode séance">
+  @if (phase() === 'idle') {
+    <div class="row">
+      <div class="player__intro">
+        <h2><mat-icon>timer</mat-icon> Mode séance guidée</h2>
+        <p class="muted">
+          Enchaînez les {{ exercises().length }} exercices étape par étape, avec chronomètre et temps de repos.
+        </p>
+      </div>
+      <button mat-flat-button color="primary" type="button" (click)="start()" [disabled]="exercises().length === 0">
+        <mat-icon>play_arrow</mat-icon>
+        Démarrer la séance
+      </button>
+    </div>
+  }
+
+  @if (phase() === 'exercise' || phase() === 'rest') {
+    <div class="player__top">
+      <span class="badge badge--dark">Étape {{ index() + 1 }} / {{ exercises().length }}</span>
+      <span class="badge badge--orange">{{ completedSets() }} / {{ totalSets() }} séries</span>
+      <span class="spacer"></span>
+      <button mat-icon-button type="button" aria-label="Réinitialiser la séance" (click)="reset()">
+        <mat-icon>restart_alt</mat-icon>
+      </button>
+    </div>
+    <div class="progress" role="progressbar" [attr.aria-valuenow]="progressPercent()" aria-valuemin="0" aria-valuemax="100">
+      <span [style.width.%]="progressPercent()"></span>
+    </div>
+
+    @if (phase() === 'exercise') {
+      @if (current(); as exercise) {
+        <div class="player__stage">
+          <div class="row">
+            <span class="badge">{{ exercise.sets }} séries</span>
+            <span class="badge badge--orange">{{ exercise.reps }}</span>
+            <span class="badge badge--blue">Série {{ setNumber() + 1 }} / {{ exercise.sets }}</span>
+          </div>
+          <h3>{{ exercise.name }}</h3>
+          <p class="muted small">{{ exercise.description }}</p>
+
+          @if (exercise.duration_sec) {
+            <div class="timer" aria-live="polite">
+              <strong>{{ formatTime(remaining()) }}</strong>
+              <span class="timer__hint">{{ running() ? 'En cours' : 'En pause' }}</span>
+            </div>
+          } @else {
+            <div class="timer timer--reps">
+              <strong>{{ exercise.reps }}</strong>
+              <span class="timer__hint">Répétitions à réaliser</span>
+            </div>
+          }
+
+          <div class="player__controls">
+            @if (exercise.duration_sec) {
+              <button mat-flat-button color="primary" type="button" (click)="togglePause()">
+                <mat-icon>{{ running() ? 'pause' : 'play_arrow' }}</mat-icon>
+                {{ running() ? 'Pause' : 'Reprendre' }}
+              </button>
+            } @else {
+              <button mat-flat-button color="primary" type="button" (click)="validateSet()">
+                <mat-icon>check</mat-icon>
+                Série terminée
+              </button>
+            }
+            <button mat-stroked-button type="button" (click)="previousStep()" [disabled]="index() === 0 && setNumber() === 0">
+              <mat-icon>skip_previous</mat-icon>
+              Précédent
+            </button>
+            <button mat-stroked-button type="button" (click)="nextStep()">
+              <mat-icon>skip_next</mat-icon>
+              Passer
+            </button>
+          </div>
+        </div>
+      }
+    }
+
+    @if (phase() === 'rest') {
+      @if (current(); as exercise) {
+        <div class="player__stage player__stage--rest">
+          <span class="badge badge--green"><mat-icon>self_improvement</mat-icon> Repos</span>
+          <div class="timer" aria-live="polite">
+            <strong>{{ formatTime(remaining()) }}</strong>
+            <span class="timer__hint">{{ running() ? 'Récupération' : 'En pause' }}</span>
+          </div>
+          <p class="player__next">Ensuite : <strong>{{ nextLabel() }}</strong></p>
+          <div class="player__controls">
+            <button mat-flat-button color="primary" type="button" (click)="skipRest()">
+              <mat-icon>skip_next</mat-icon>
+              Passer le repos
+            </button>
+            <button mat-stroked-button type="button" (click)="togglePause()">
+              <mat-icon>{{ running() ? 'pause' : 'play_arrow' }}</mat-icon>
+              {{ running() ? 'Pause' : 'Reprendre' }}
+            </button>
+            <button mat-stroked-button type="button" (click)="previousStep()">
+              <mat-icon>skip_previous</mat-icon>
+              Précédent
+            </button>
+          </div>
+        </div>
+      }
+    }
+  }
+
+  @if (phase() === 'done') {
+    <div class="player__done" aria-live="polite">
+      <mat-icon class="player__done-icon">emoji_events</mat-icon>
+      <h2>Séance terminée !</h2>
+      <p class="muted">Bravo, vous avez réalisé les {{ totalSets() }} séries du programme.</p>
+      <div class="player__controls">
+        <button mat-flat-button color="primary" type="button" (click)="start()">
+          <mat-icon>replay</mat-icon>
+          Recommencer
+        </button>
+        <button mat-stroked-button type="button" (click)="reset()">
+          <mat-icon>close</mat-icon>
+          Fermer
+        </button>
+      </div>
+    </div>
+  }
+</section>

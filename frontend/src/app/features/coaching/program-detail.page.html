@@ -24,6 +24,8 @@
         </div>
       }
 
+      <app-workout-player [exercises]="p.exercises" />
+
       <app-state [loading]="false" [error]="error()" (retry)="ngOnInit()">
         <section class="grid grid-2 detail-grid">
           <article class="card">

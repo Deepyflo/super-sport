@@ -624,3 +624,9 @@ Pour analyser un problème :
 - Documenter les décisions techniques importantes.
 
 **Objectif final : construire une plateforme Super SPORT fiable, évolutive, sécurisée et professionnelle.**
+
+## 11. Commandes shell et approbations
+
+Les commandes suivantes sont toujours autorisées sans approbation : `ls`, `cd`, `pwd`, `cat` et les commandes Git en lecture seule (`status`, `log`, `diff`, `show`, `blame`, etc.).
+
+**Règle :** lancer ces commandes toujours autorisées **séparément**, dans leurs propres appels shell. Ne jamais les chaîner (avec `&&`, `;`, `|`, etc.) à une commande qui nécessite une approbation (`npm`, `uv`, `pytest`, `docker`, `git commit`, `git push`, ...), ni les imbriquer dans une substitution de commande. Cela évite qu'une commande autorisée déclenche une demande d'approbation à cause de la commande voisine.
