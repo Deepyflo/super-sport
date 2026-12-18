@@ -1,27 +1,145 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" role="img" aria-label="Séance de yoga en posture du guerrier">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
   <defs>
-    <linearGradient id="yoga-bg" x2="0" y2="1"><stop stop-color="#e7efeb"/><stop offset="1" stop-color="#f5eee2"/></linearGradient>
-    <linearGradient id="yoga-floor" x2="0" y2="1"><stop stop-color="#c5b9a6"/><stop offset="1" stop-color="#a99b88"/></linearGradient>
+    
+    <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f2f4f0" />
+      <stop offset="100%" stop-color="#e5e7e0" />
+    </linearGradient>
+    <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c2b4a1" />
+      <stop offset="100%" stop-color="#ab9b87" />
+    </linearGradient>
+    <linearGradient id="windowGlass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e8f1ef" />
+      <stop offset="100%" stop-color="#cde0dc" />
+    </linearGradient>
+
+    
+    <linearGradient id="matGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#808b78" />
+      <stop offset="100%" stop-color="#616b5a" />
+    </linearGradient>
+    <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8aa17d" />
+      <stop offset="100%" stop-color="#667d59" />
+    </linearGradient>
+    <linearGradient id="potGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c27b59" />
+      <stop offset="100%" stop-color="#965638" />
+    </linearGradient>
+
+    
+    <linearGradient id="skinLight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e5a37e" />
+      <stop offset="100%" stop-color="#c9805b" />
+    </linearGradient>
+    <linearGradient id="skinShadow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c27855" />
+      <stop offset="100%" stop-color="#a35e3e" />
+    </linearGradient>
+    <linearGradient id="shirtGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b55246" />
+      <stop offset="100%" stop-color="#8a382e" />
+    </linearGradient>
+    <linearGradient id="shortsGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a3d42" />
+      <stop offset="100%" stop-color="#222428" />
+    </linearGradient>
   </defs>
-  <rect width="400" height="260" rx="20" fill="url(#yoga-bg)"/>
-  <path d="M0 185h400v75H0z" fill="url(#yoga-floor)"/>
-  <path d="M0 185h400" stroke="#9e917f" stroke-width="2"/>
-  <path d="M55 180v-89h52v89" fill="#c8d8d1"/><path d="M63 101h36v79H63z" fill="#e0e9e4"/>
-  <path d="M80 100v80m-17-48h36" stroke="#b3c9c0" stroke-width="3"/>
-  <path d="M305 176c13-34 25-52 45-73m-47 73c-1-37-2-59 8-89" fill="none" stroke="#9cab87" stroke-width="6" stroke-linecap="round"/>
-  <path d="M333 122c-22-12-29-27-18-39 17 4 25 16 18 39m16-20c-4-21 2-36 18-38 10 13 4 29-18 38m-29 31c-24-6-35-18-28-31 18 0 30 10 28 31" fill="#819777"/>
-  <ellipse cx="198" cy="211" rx="114" ry="12" fill="#51483f" opacity=".16"/>
-  <path d="M104 198c36-5 69-5 100 0s62 5 92 0" fill="none" stroke="#536d69" stroke-width="4" opacity=".6"/>
-  <path d="M157 122c-7-7-8-17-2-24 6-8 17-9 24-3 7 6 8 17 2 24-6 7-17 9-24 3z" fill="#d99573"/>
-  <path d="M155 101c5-10 17-13 26-7 4 3 7 7 7 12l-8 1-7-5-5 7-13 1z" fill="#413d3b"/>
-  <path d="M166 129c-13 4-22 15-26 28l-13 31 16 7 22-27 25-10 17-25z" fill="#b14d43"/>
-  <path d="M175 131c14-8 30-7 41 2 12 10 17 26 12 41l-26 8-35-17z" fill="#b14d43"/>
-  <path d="M157 145l-38 8-45-4-1-8 49-6 38-9z" fill="#d99573"/>
-  <path d="M74 140l-17-4-11 5 7 7 20 1z" fill="#e5ad8e"/>
-  <path d="M201 141l39 10 48-1 1 8-52 8-44-11z" fill="#d99573"/>
-  <path d="M289 150l18-4 10 5-8 7-19-1z" fill="#e5ad8e"/>
-  <path d="M187 175l-21 17-35 2-24 11 4 8 33-4 38-7 25-16z" fill="#d99573"/>
-  <path d="M204 175l28 12 32 6 35 7-1 8-43-3-42-5-29-13z" fill="#d99573"/>
-  <path d="M105 203l-11 3-4 8 18 1 14-7-4-5zM296 201l13 0 10 7-19 4-15-5z" fill="#3c3b39"/>
-  <path d="M164 131c8 2 17 2 25-1" stroke="#f0b89b" stroke-width="3" opacity=".8"/>
+
+  
+  <rect width="800" height="350" fill="url(#wallGrad)" />
+  <rect y="350" width="800" height="150" fill="url(#floorGrad)" />
+  
+  <rect y="342" width="800" height="8" fill="#dadcd3" />
+  <line x1="0" y1="350" x2="800" y2="350" stroke="#9e8e7a" stroke-width="1.5" />
+
+  
+  <g transform="translate(95, 105)">
+    <rect width="120" height="190" fill="#c7d8d5" rx="2" />
+    <rect x="12" y="12" width="96" height="166" fill="url(#windowGlass)" />
+    
+    <rect x="56" y="12" width="8" height="166" fill="#c7d8d5" />
+    <rect x="12" y="92" width="96" height="8" fill="#c7d8d5" />
+    
+    <polygon points="12,12 52,12 12,80" fill="#ffffff" opacity="0.35" />
+  </g>
+
+  
+  <g transform="translate(625, 250)">
+    
+    <path d="M 35 20 Q 30 -35 38 -95" fill="none" stroke="#667a58" stroke-width="6" stroke-linecap="round" />
+    <path d="M 35 15 Q 10 -30 -20 -60" fill="none" stroke="#667a58" stroke-width="5" stroke-linecap="round" />
+    <path d="M 35 10 Q 65 -30 92 -55" fill="none" stroke="#667a58" stroke-width="5" stroke-linecap="round" />
+    
+    <path d="M 38 -92 Q 50 -145 80 -128 Q 72 -88 38 -92 Z" fill="url(#leafGrad)" />
+    <path d="M -18 -58 Q -50 -95 -20 -110 Q 5 -75 -18 -58 Z" fill="url(#leafGrad)" />
+    <path d="M 28 -45 Q -10 -70 -24 -35 Q 2 -20 28 -45 Z" fill="url(#leafGrad)" />
+    <path d="M 42 -28 Q 82 -60 104 -32 Q 72 -12 42 -28 Z" fill="url(#leafGrad)" />
+    
+    <path d="M 5 18 L 65 18 L 57 90 C 57 94 53 96 48 96 L 22 96 C 17 96 13 94 13 90 Z" fill="url(#potGrad)" />
+    <rect x="0" y="10" width="70" height="12" rx="3" fill="url(#potGrad)" />
+    <ellipse cx="35" cy="97" rx="30" ry="5" fill="#7d6c58" opacity="0.35" />
+  </g>
+
+  
+  <g id="mat">
+    <polygon points="155,392 645,392 695,432 105,432" fill="url(#matGrad)" />
+    <polygon points="105,432 695,432 695,437 105,437" fill="#4b5445" />
+  </g>
+
+  
+  <ellipse cx="405" cy="414" rx="220" ry="11" fill="#3a4235" opacity="0.4" />
+
+  
+  <g id="plank-person">
+
+    
+    <path d="M 262 325 L 258 386 L 210 386 L 210 370 L 244 370 L 246 325 Z" fill="url(#skinShadow)" />
+    <rect x="195" y="370" width="22" height="16" rx="6" fill="url(#skinShadow)" />
+
+    
+    <path d="M 468 320 L 615 335 L 615 358 L 465 348 Z" fill="url(#skinShadow)" />
+    
+    <path d="M 612 335 C 624 335 632 342 632 355 L 628 385 C 626 392 616 394 608 390 L 612 355 Z" fill="#232529" />
+
+    
+    <path d="M 460 326 L 622 348 L 620 374 L 458 358 Z" fill="url(#skinLight)" />
+    
+    <path d="M 616 346 C 630 346 640 354 640 368 L 636 402 C 634 410 620 414 608 410 C 600 408 602 400 610 396 L 616 368 Z" fill="#32353b" />
+
+    
+    <path d="M 380 282 C 405 278 438 282 465 298 L 478 324 L 462 364 L 374 348 Z" fill="url(#shortsGrad)" />
+
+    
+    <path d="M 248 286 C 272 272 308 274 336 280 L 386 288 L 378 346 L 246 336 Z" fill="url(#shirtGrad)" />
+    
+    <path d="M 315 316 Q 338 324 360 320" fill="none" stroke="#6e2920" stroke-width="2" stroke-linecap="round" />
+
+    
+    <path d="M 228 286 L 252 284 L 250 320 L 226 312 Z" fill="url(#skinShadow)" />
+
+    
+    <g id="head">
+      <path d="M 188 272 C 198 256 222 254 236 272 C 244 284 240 310 226 322 C 216 330 202 328 192 318 L 186 306 L 180 296 L 184 286 Z" fill="url(#skinLight)" />
+      
+      <path d="M 188 276 C 178 268 176 254 190 248 C 208 240 232 250 238 272 C 240 280 234 286 228 286 C 222 276 212 270 200 272 Z" fill="#2c2826" />
+      
+      <ellipse cx="212" cy="284" rx="4.5" ry="6.5" fill="#c9805b" />
+      
+      <path d="M 192 288 Q 198 290 202 296" fill="none" stroke="#3b2219" stroke-width="2" stroke-linecap="round" />
+    </g>
+
+    
+    <g id="front-arm">
+      
+      <path d="M 248 286 C 266 282 286 290 288 314 L 286 336 L 252 336 Z" fill="#9c4237" />
+      
+      <path d="M 256 336 L 284 336 L 282 396 C 282 406 274 412 260 412 L 190 412 L 190 388 L 256 388 Z" fill="url(#skinLight)" />
+      
+      <rect x="172" y="384" width="32" height="28" rx="10" fill="url(#skinLight)" />
+      <path d="M 182 394 Q 192 394 194 404" fill="none" stroke="#a35e3e" stroke-width="1.5" />
+    </g>
+
+  </g>
 </svg>
