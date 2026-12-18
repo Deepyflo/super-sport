@@ -8,6 +8,8 @@ L'application doit offrir une expérience moderne, professionnelle, responsive e
 
 ### Stack technique
 
+Utilise docker pour tout.
+
 **Backend**
 - Python
 - FastAPI
