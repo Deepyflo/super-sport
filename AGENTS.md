@@ -99,6 +99,8 @@ super-sport/
 
 Adapter cette structure si le projet possède déjà une architecture établie. Ne pas déplacer ou supprimer des fichiers sans justification.
 
+Créer les pages composantes dans core et featured et c'est toi qui gère
+
 ---
 
 ## 3. Architecture Backend
@@ -260,6 +262,20 @@ Ce compte est exclusivement destiné à l'environnement de développement et de 
 
 Ne jamais stocker de mot de passe en clair. Utiliser un algorithme de hachage sécurisé. Ne jamais utiliser ce mot de passe par défaut en production.
 
+créer trois comptes utilisateurs différents avec des rôles appropriés.
+comme ici:
+admin -> 
+Username : admin
+Password : admin
+
+coach -> 
+Username : coach
+Password : coach
+
+member -> 
+Username : member
+Password : member
+
 ### 5.2 Coaching virtuel
 
 Proposer des programmes sportifs accessibles en ligne.
@@ -283,7 +299,7 @@ Chaque programme doit comporter :
 - Un niveau de difficulté.
 - Une durée.
 - Des exercices.
-- Des illustrations ou vidéos.
+- Des illustrations (en vectoriel) ou vidéos (est 5 images vectorielles et très légères). 1 vidéo max par séance 
 - Un objectif sportif.
 - Une progression.
 
@@ -340,7 +356,8 @@ Distinguer les cours en présentiel des cours diffusés en ligne.
 
 ### 5.5 Gestion des salles de sport
 
-Créer quatre salles fictives géolocalisées.
+Créer quatre salles fictives géolocalisées. 
+(voir une partie de map gratuit (comme leafleft) avec le pin de la salle)
 
 Chaque salle possède :
 - Un nom.
@@ -357,7 +374,8 @@ Prévoir une carte interactive et une page détaillée pour chaque salle.
 
 ### 5.6 Défis sportifs
 
-Créer un système de challenges quotidiens.
+Créer un système de challenges quotidiens. 
+Mascotte virtuel en vectoriel qui va avec le look and feel de l'application.
 
 Fonctionnalités :
 - Attribution de défis quotidiens.
