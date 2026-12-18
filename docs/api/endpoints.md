@@ -30,6 +30,17 @@ Sauf mention contraire, les endpoints authentifiés attendent `Authorization: Be
 | PATCH | `/users/{user_id}` | Modification (profil, rôle, etc.) |
 | PATCH | `/users/{user_id}/activation` | Activation / désactivation |
 
+## Messagerie instantanée (`/messaging`)
+
+| Méthode | Chemin | Accès | Description |
+| --- | --- | --- | --- |
+| GET | `/messaging/contacts` | Authentifié | Membres actifs (hors soi), dernier message, compteur non lu, présence en ligne |
+| GET | `/messaging/unread` | Authentifié | Nombre total de messages non lus |
+| GET | `/messaging/conversations/{peer_id}/messages?limit=` | Authentifié | Historique de la conversation (100 derniers par défaut, max 200) |
+| POST | `/messaging/messages` | Authentifié | Envoi d'un message (`recipient_id`, `body`) → message (201), diffusé en temps réel |
+| POST | `/messaging/conversations/{peer_id}/read` | Authentifié | Marque comme lus les messages reçus de ce membre |
+| WS | `/messaging/ws?token=<jwt>` | Authentifié | Flux temps réel (`connected`, `presence.changed`, `message.created`, `messages.read`, `pong`) |
+
 ## Abonnements et paiements simulés
 
 | Méthode | Chemin | Accès | Description |

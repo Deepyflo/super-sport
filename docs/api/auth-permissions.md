@@ -9,6 +9,7 @@
    - `guestGuard` : redirige un utilisateur connecté de `/login` et `/register` vers `/app/dashboard`.
    - `roleGuard('ADMIN')` : restreint `/app/users` aux administrateurs.
 4. Côté backend, `get_current_user` décode le JWT, charge l'utilisateur et refuse les comptes désactivés (401). `require_roles(...)` renvoie 403 si le rôle n'est pas autorisé.
+5. La messagerie utilise les mêmes JWT : en HTTP via l'en-tête `Authorization`, et pour le WebSocket `/api/messaging/ws` via le paramètre `token` (le navigateur ne permet pas d'en-tête personnalisé sur une connexion WebSocket).
 
 Les contrôles frontend ne sont qu'ergonomiques : toutes les règles d'accès sont vérifiées par les services backend.
 
@@ -23,6 +24,7 @@ Les contrôles frontend ne sont qu'ergonomiques : toutes les règles d'accès so
 | Réserver un cours | — | ✔ (abonnement) | ✔ | ✔ |
 | Créer un cours | — | — | ✔ | ✔ |
 | Défis : rejoindre / progression | — | ✔ | ✔ | ✔ |
+| Messagerie instantanée (`/messaging`, `/app/messaging`) | — | ✔ | ✔ | ✔ |
 | Gestion des utilisateurs (`/users`, `/app/users`) | — | — | — | ✔ |
 
 ## Comptes de démonstration

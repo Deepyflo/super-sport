@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject, signal } from '@angular/core';
+import { Component, DestroyRef, computed, effect, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { MatButtonModule } from '@angular/material/button';
@@ -9,6 +9,7 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { map } from 'rxjs';
 
 import { AuthService } from '../core/auth/auth.service';
+import { MessagingService } from '../features/messaging/messaging.service';
 import { LogoComponent } from '../shared/components/logo.component';
 
 interface NavItem {
@@ -35,7 +36,9 @@ interface NavItem {
 })
 export class MainLayoutComponent {
   readonly auth = inject(AuthService);
+  readonly messaging = inject(MessagingService);
   private readonly breakpoints = inject(BreakpointObserver);
+  private readonly destroyRef = inject(DestroyRef);
 
   readonly isMobile = toSignal(
     this.breakpoints.observe('(max-width: 900px)').pipe(map((result) => result.matches)),
@@ -45,6 +48,7 @@ export class MainLayoutComponent {
 
   private readonly allNav: NavItem[] = [
     { path: '/app/dashboard', label: 'Tableau de bord', icon: 'dashboard' },
+    { path: '/app/messaging', label: 'Messagerie', icon: 'forum' },
     { path: '/app/subscriptions', label: 'Abonnements', icon: 'workspace_premium' },
     { path: '/app/coaching', label: 'Coaching virtuel', icon: 'fitness_center' },
     { path: '/app/classes', label: 'Cours collectifs', icon: 'event' },
@@ -71,6 +75,11 @@ export class MainLayoutComponent {
     effect(() => {
       this.opened.set(!this.isMobile());
     });
+    if (this.auth.token()) {
+      this.messaging.connect();
+      this.messaging.loadContacts().subscribe({ error: () => undefined });
+    }
+    this.destroyRef.onDestroy(() => this.messaging.disconnect());
   }
 
   closeOnMobile(): void {

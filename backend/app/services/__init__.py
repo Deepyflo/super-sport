@@ -5,6 +5,7 @@ from app.services.dashboard_service import DashboardService
 from app.services.gym_service import GymService
 from app.services.health_service import HealthService
 from app.services.live_class_service import LiveClassService
+from app.services.messaging_service import MessagingService
 from app.services.nutrition_service import NutritionService
 from app.services.subscription_service import SubscriptionService
 
@@ -16,6 +17,7 @@ __all__ = [
     "GymService",
     "HealthService",
     "LiveClassService",
+    "MessagingService",
     "NutritionService",
     "SubscriptionService",
 ]

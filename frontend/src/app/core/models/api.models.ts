@@ -269,6 +269,40 @@ export interface Recipe {
   image_url: string;
 }
 
+export interface Contact {
+  id: number;
+  username: string;
+  full_name: string;
+  role: UserRole;
+  avatar_url: string | null;
+  level: number;
+  is_online: boolean;
+  unread_count: number;
+  last_message: string | null;
+  last_message_at: string | null;
+  last_message_from_me: boolean;
+}
+
+export interface ChatMessage {
+  id: number;
+  sender_id: number;
+  recipient_id: number;
+  body: string;
+  created_at: string;
+  read_at: string | null;
+  sender_name: string;
+  sender_username: string;
+  sender_role: UserRole | null;
+  recipient_name: string;
+}
+
+export interface ReadReceipt {
+  updated: number;
+  read_at: string;
+  reader_id: number;
+  peer_id: number;
+}
+
 export interface DashboardSummary {
   user_xp: number;
   user_level: number;

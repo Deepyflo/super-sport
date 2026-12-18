@@ -630,3 +630,12 @@ Pour analyser un problème :
 Les commandes suivantes sont toujours autorisées sans approbation : `ls`, `cd`, `pwd`, `cat` et les commandes Git en lecture seule (`status`, `log`, `diff`, `show`, `blame`, etc.).
 
 **Règle :** lancer ces commandes toujours autorisées **séparément**, dans leurs propres appels shell. Ne jamais les chaîner (avec `&&`, `;`, `|`, etc.) à une commande qui nécessite une approbation (`npm`, `uv`, `pytest`, `docker`, `git commit`, `git push`, ...), ni les imbriquer dans une substitution de commande. Cela évite qu'une commande autorisée déclenche une demande d'approbation à cause de la commande voisine.
+
+## 12. Travail sur une branche dédiée
+
+Ne jamais modifier, committer ou pousser directement sur `main`. Avant toute modification de fichier :
+
+1. Vérifier la branche courante (`git branch --show-current`).
+2. Si on est sur `main` (ou si la branche courante n'est pas déjà dédiée à la tâche en cours), créer et basculer sur une nouvelle branche : `git switch -c <type>/<sujet-court>` (par exemple `feat/auth-login`, `fix/calcul-imc`, `docs/architecture`).
+3. Si on est déjà sur une branche de travail dédiée à la tâche, continuer dessus sans en recréer une.
+4. Effectuer tous les changements et commits sur cette branche uniquement.

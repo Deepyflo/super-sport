@@ -8,6 +8,7 @@ from app.models.coaching import Exercise, Program, ProgramLevel, SessionType
 from app.models.gym import Gym
 from app.models.health import Goal, GoalStatus, Measurement
 from app.models.live_class import Booking, BookingStatus, ClassType, LiveClass
+from app.models.messaging import Message
 from app.models.nutrition import NutritionTip, Recipe
 from app.models.subscription import (
     Payment,
@@ -32,6 +33,7 @@ __all__ = [
     "Gym",
     "LiveClass",
     "Measurement",
+    "Message",
     "NutritionTip",
     "ParticipationStatus",
     "Payment",

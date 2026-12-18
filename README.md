@@ -7,6 +7,7 @@ Plateforme web de gestion de salles de sport : abonnements, coaching virtuel, co
 - **Backend** : Python, FastAPI, SQLAlchemy 2.x, PostgreSQL, Pydantic, Pytest (`uv`).
 - **Frontend** : Angular 22, TypeScript strict, Angular Material 22, CSS personnalisé, Leaflet pour la carte des salles (`npm`).
 - **Docker** : `docker compose` lance PostgreSQL, l'API et le frontend servi par Nginx.
+- **Temps réel** : WebSocket FastAPI pour la messagerie instantanée entre utilisateurs.
 
 ## Démarrage avec Docker
 
@@ -32,6 +33,12 @@ Au démarrage en mode développement, la base est créée et alimentée avec les
 
 Les mots de passe sont hachés avec bcrypt et ne sont jamais stockés en clair. Le compte `member` démarre sans abonnement actif afin de pouvoir tester la souscription et la simulation de paiement (carte se terminant par `0000` = refus simulé).
 
+## Messagerie instantanée
+
+Après connexion, ouvrez **Messagerie** dans le menu ou rendez-vous sur http://localhost:8080/app/messaging. Vous pouvez rechercher un membre, consulter l'historique et échanger des messages en temps réel. La page affiche la présence des membres, les messages non lus et les accusés de lecture.
+
+La messagerie est réservée aux utilisateurs authentifiés et actifs. Elle utilise l'API HTTP pour l'historique et l'envoi, et un WebSocket authentifié pour les nouveaux messages, les changements de présence et les accusés de lecture. Nginx relaie également les connexions WebSocket en environnement Docker.
+
 ## Développement local (sans conteneurs)
 
 ```bash
@@ -53,10 +60,11 @@ cd backend && uv run pytest
 cd frontend && npm run test:ci
 ```
 
-- Backend : 19 tests (règles métier santé, authentification/permissions, abonnements et réservations, défis et suivi).
+- Backend : tests Pytest des règles métier, de l'authentification/permissions, des fonctionnalités et de la messagerie temps réel.
 - Frontend : tests Vitest des services, guards et formulaires.
 
 Les scénarios E2E recommandés sont décrits dans [`docs/api/e2e.md`](docs/api/e2e.md).
+Les routes et événements de messagerie sont détaillés dans [`docs/api/endpoints.md`](docs/api/endpoints.md).
 
 ## Structure
 

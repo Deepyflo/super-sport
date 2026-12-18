@@ -32,6 +32,11 @@ export const routes: Routes = [
         loadComponent: () => import('./features/dashboard/dashboard.page').then((m) => m.DashboardPage),
       },
       {
+        path: 'messaging',
+        title: 'Messagerie — Super SPORT',
+        loadComponent: () => import('./features/messaging/messaging.page').then((m) => m.MessagingPage),
+      },
+      {
         path: 'subscriptions',
         title: 'Abonnements — Super SPORT',
         loadComponent: () =>
