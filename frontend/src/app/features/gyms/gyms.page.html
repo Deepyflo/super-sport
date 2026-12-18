@@ -2,12 +2,88 @@
   <header class="page-header">
     <div>
       <span class="badge badge--orange">Nos salles</span>
-      <h1>Quatre salles Super SPORT en France</h1>
+      <h1>Nos salles Super SPORT</h1>
       <p>Explorez la carte interactive, cliquez sur un repère et découvrez équipements, horaires et cours.</p>
     </div>
+    @if (auth.isAdmin()) {
+      <button mat-flat-button type="button" (click)="showCreate.set(!showCreate())">
+        <mat-icon>{{ showCreate() ? 'close' : 'add_location_alt' }}</mat-icon>
+        {{ showCreate() ? 'Annuler' : 'Ajouter une salle' }}
+      </button>
+    }
   </header>
 
-  <app-state [loading]="loading()" [error]="error()" (retry)="ngOnInit()">
+  @if (auth.isAdmin() && showCreate()) {
+    <section class="card card--accent create-card">
+      <h2><mat-icon>add_location_alt</mat-icon> Nouvelle salle</h2>
+      <p class="muted">Renseignez les informations puis cliquez sur la carte pour choisir sa position.</p>
+      <form [formGroup]="createForm" (ngSubmit)="createGym()" class="form-grid">
+        <mat-form-field appearance="outline">
+          <mat-label>Nom de la salle</mat-label>
+          <input matInput formControlName="name" required />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Ville</mat-label>
+          <input matInput formControlName="city" required />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Adresse</mat-label>
+          <input matInput formControlName="address" required />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Code postal</mat-label>
+          <input matInput formControlName="postal_code" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Latitude</mat-label>
+          <input matInput type="number" step="any" formControlName="latitude" required />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Longitude</mat-label>
+          <input matInput type="number" step="any" formControlName="longitude" required />
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="full">
+          <mat-label>Description</mat-label>
+          <textarea matInput rows="3" formControlName="description"></textarea>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Capacité maximale</mat-label>
+          <input matInput type="number" min="1" formControlName="capacity" required />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Téléphone</mat-label>
+          <input matInput type="tel" formControlName="phone" />
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="full">
+          <mat-label>Équipements (séparés par des virgules)</mat-label>
+          <input matInput formControlName="equipment" placeholder="Musculation, Cardio, Yoga" required />
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="full">
+          <mat-label>URL de l’image</mat-label>
+          <input matInput type="url" formControlName="image_url" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Horaires lundi–vendredi</mat-label>
+          <input matInput formControlName="weekday_hours" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Horaires samedi</mat-label>
+          <input matInput formControlName="saturday_hours" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Horaires dimanche</mat-label>
+          <input matInput formControlName="sunday_hours" />
+        </mat-form-field>
+        <div class="full">
+          <button mat-flat-button type="submit" [disabled]="saving()">
+            {{ saving() ? 'Création…' : 'Créer la salle' }}
+          </button>
+        </div>
+      </form>
+    </section>
+  }
+
+  <app-state [loading]="loading()" [error]="error()" (retry)="load()">
     <section class="gyms-layout">
       <div class="map-card card">
         <div #map class="map" role="application" aria-label="Carte interactive des salles Super SPORT"></div>
