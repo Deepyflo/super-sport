@@ -1,10 +1,12 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
+import { KonamiGameComponent } from './features/easter-egg/konami-game.component';
+
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  template: '<router-outlet />',
+  imports: [RouterOutlet, KonamiGameComponent],
+  template: '<router-outlet /><app-konami-game />',
   styles: `
     :host {
       display: block;

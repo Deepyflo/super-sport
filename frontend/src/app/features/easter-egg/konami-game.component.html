@@ -1,0 +1,58 @@
+@if (isOpen()) {
+  <div class="game-backdrop">
+    <section class="game-dialog" role="dialog" aria-modal="true" aria-labelledby="game-title">
+      <button class="close-button" type="button" aria-label="Fermer le mini-jeu" (click)="closeGame()">
+        ×
+      </button>
+
+      <header class="game-header">
+        <p class="eyebrow">EASTER EGG DÉBLOQUÉ</p>
+        <h1 id="game-title">SUPER PAC</h1>
+        <p class="subtitle">Croque toutes les pastilles. Évite le fantôme !</p>
+      </header>
+
+      <div class="scoreboard" aria-label="Informations de partie">
+        <span>⭐ {{ score() }} pts</span>
+        <span>❤️ {{ lives() }} vies</span>
+        <span>● {{ remainingDots() }} restantes</span>
+      </div>
+
+      <div
+        class="maze"
+        role="img"
+        aria-label="Labyrinthe du jeu Super Pac"
+        [class.maze--finished]="status() !== 'playing'"
+      >
+        @for (cell of cells(); track $index) {
+          <div class="tile" [class]="'tile tile--' + cell" aria-hidden="true">
+            @if (cell === 'player') {
+              <span class="pac"></span>
+            } @else if (cell === 'ghost') {
+              <span class="ghost" aria-hidden="true">👻</span>
+            } @else if (cell === 'dot') {
+              <span class="pellet"></span>
+            }
+          </div>
+        }
+      </div>
+
+      @if (status() !== 'playing') {
+        <div class="result" role="status">
+          <h2>{{ status() === 'won' ? 'Bravo, champion !' : 'Partie terminée' }}</h2>
+          <p>{{ status() === 'won' ? 'Le labyrinthe est nettoyé !' : 'Le fantôme a gagné cette fois.' }}</p>
+          <button class="play-again" type="button" (click)="restart()">Rejouer</button>
+        </div>
+      } @else {
+        <div class="game-controls" aria-label="Commandes de déplacement">
+          <button type="button" aria-label="Aller en haut" (click)="move('up')">↑</button>
+          <div>
+            <button type="button" aria-label="Aller à gauche" (click)="move('left')">←</button>
+            <button type="button" aria-label="Aller en bas" (click)="move('down')">↓</button>
+            <button type="button" aria-label="Aller à droite" (click)="move('right')">→</button>
+          </div>
+        </div>
+        <p class="hint">Flèches ou ZQSD pour jouer · Échap pour quitter</p>
+      }
+    </section>
+  </div>
+}

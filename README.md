@@ -39,6 +39,15 @@ Après connexion, ouvrez **Messagerie** dans le menu ou rendez-vous sur http://l
 
 La messagerie est réservée aux utilisateurs authentifiés et actifs. Elle utilise l'API HTTP pour l'historique et l'envoi, et un WebSocket authentifié pour les nouveaux messages, les changements de présence et les accusés de lecture. Nginx relaie également les connexions WebSocket en environnement Docker.
 
+## Fonctionnalités récentes
+
+- **Cours collectifs** : le planning regroupe les séances par date et se filtre par type, mode (présentiel/en ligne), ville et salle. Les ADMIN et COACH peuvent créer une séance datée ; les membres peuvent réserver ou annuler une place.
+- **Salles** : les ADMIN peuvent ajouter une salle depuis la carte interactive en choisissant son emplacement, puis compléter ses coordonnées, horaires, équipements et capacité. Les champs invalides affichent des indications pour corriger le formulaire.
+- **Profil et bien-être** : le profil prend en charge la date de naissance, la taille et l'objectif sportif. La page Nutrition propose un repère d'hydratation estimatif à partir des mesures disponibles, ainsi que des conseils et recettes ; ces repères ne remplacent pas un avis médical ou diététique.
+- **Easter egg** : saisissez ↑ ↑ ↓ ↓ ← → ← → B A puis Entrée sur n'importe quelle page pour lancer **Super Pac**, un mini-jeu jouable au clavier ou avec les commandes à l'écran. Échap ferme le jeu.
+
+Les détails des routes de cours, de salles et des autres fonctionnalités sont disponibles dans [`docs/api/endpoints.md`](docs/api/endpoints.md).
+
 ## Développement local (sans conteneurs)
 
 ```bash
