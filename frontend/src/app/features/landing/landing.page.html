@@ -33,10 +33,34 @@
       </div>
     </div>
     <div class="hero__visual">
-      <div class="hero__glow" aria-hidden="true"></div>
-      <app-mascot [size]="260" />
+      <div class="hero__photo-wrap">
+        <img
+          class="hero__photo"
+          src="/assets/hero-sport.jpg"
+          alt="Athlète en plein soulevé de terre dans une salle de sport"
+          width="1400"
+          height="933"
+          fetchpriority="high"
+        />
+        <img
+          class="hero__illustration"
+          src="/assets/sports/weightlifter.png"
+          alt=""
+          aria-hidden="true"
+          width="618"
+          height="618"
+        />
+      </div>
       <div class="hero__badge hero__badge--xp"><mat-icon>emoji_events</mat-icon> +100 XP</div>
       <div class="hero__badge hero__badge--live"><mat-icon>sensors</mat-icon> Cours en live</div>
+      <p class="hero__credits">
+        Photo :
+        <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash</a>
+        · Illustration :
+        <a href="https://github.com/hfg-gmuend/openmoji/blob/master/LICENSE.txt" target="_blank" rel="noopener noreferrer">
+          OpenMoji contributors (CC BY-SA 4.0)
+        </a>
+      </p>
     </div>
   </div>
 </section>
