@@ -6,7 +6,6 @@ import { RouterLink } from '@angular/router';
 import { formatPrice } from '../../core/http-error';
 import { Gym, Plan } from '../../core/models/api.models';
 import { LogoComponent } from '../../shared/components/logo.component';
-import { MascotComponent } from '../../shared/components/mascot.component';
 import { GymService } from '../gyms/gym.service';
 import { SubscriptionService } from '../subscriptions/subscription.service';
 
@@ -19,7 +18,7 @@ interface FeatureCard {
 
 @Component({
   selector: 'app-landing-page',
-  imports: [RouterLink, MatButtonModule, MatIconModule, LogoComponent, MascotComponent],
+  imports: [RouterLink, MatButtonModule, MatIconModule, LogoComponent],
   templateUrl: './landing.page.html',
   styleUrl: './landing.page.css',
 })
